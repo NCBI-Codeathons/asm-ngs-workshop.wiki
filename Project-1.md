@@ -22,10 +22,9 @@ gsutil mb gs://asm-ngs-$USER
 
 We've done this task for you because it is complex, time consuming, and illustrates a problem with the way data is included from many papers today. Little thought is given to how the data can be accessed even when it is "publicly available".  To get the dataset to do further analysis, here's what we did [[Project 1: Get IDs]]. You will just copy the processed list of accessions into a work directory
 
-```
-cd ~/project1
-mkdir step1
-cd step1
+```bash
+mkdir -p ~/project1/step1
+cd ~/project1/step1
     gsutil cp gs://asm-ngs/project1/step1/singapore_samples_srafull.txt .
 ```
 
