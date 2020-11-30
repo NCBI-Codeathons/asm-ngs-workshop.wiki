@@ -1,5 +1,16 @@
 A few basic things need to be set up before we can get to the actual work. In the interests of time and speed we have setup a You'll need to create and start a VM based on a snapshot we provide that has a lot of bioinformatics software pre-installed. As you know getting bioinformatics software installed is often a time-consuming task that we have done for you.
 
+### Open an "Incognito window"
+
+Go to https://console.cloud.google.com
+
+### Select project *asm-ngs-workshop*
+
+### Log into console.cloud.google.com
+
+
+
+
 ### Create a VM based on the asm-ngs-workshop image.
 
 1. Name your VM: asm-ngs-<username> 
