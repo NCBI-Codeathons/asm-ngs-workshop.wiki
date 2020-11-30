@@ -1,17 +1,5 @@
 ## Analysis of data from [Cartography of opportunistic pathogens and antibiotic resistance genes in a tertiary hospital environment](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
 
-### Step 0: Log into your VM and authorize
-
-You will need to log into your newly created VM by clicking the 'SSH' link.
-
-To use google cloud utilities you will need to give permissions to the google cloud tools access to your account. The following command gives the VM full access. We're doing this for simplicity in this workshop; you may want to grant more limited permissions you grant for your own work. 
-
-Paste in the following command and follow the instructions. 
-**NEED SCREENSHOTS HERE**
-```bash
-gcloud auth login
-```
-
 ### Step 1: Get the data
 
 #### Step 1a: Identify the accessions for the phenotyped _Acinetobacter baumannii_
