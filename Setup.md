@@ -49,3 +49,8 @@ r for report instance identity
 s for save
 x for exit
 **NEED SCREEN SHOT HERE**
+
+
+### Setup is done. 
+
+[Project 1] to continue to project 1
