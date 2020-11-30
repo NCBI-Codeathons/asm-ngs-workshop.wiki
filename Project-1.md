@@ -42,7 +42,7 @@ done
 
 We've used [SKESA](https://github.com/ncbi/skesa) to assemble the isolates because it is a fast and high-accuracy assembler. You could use another, more thorough assembler such as SPAdes to gain some additional sequence, but at the cost of some expense and accuracy.
 
-We're going to set you up to do an assembly in parallel using [dsub](https://github.com/DataBiosphere/dsub). In the interests of saving some compute we'll set up for computation of just two assemblies, but the same setup was used to do all 106 assemblies from the paper.
+We're going to set you up to do an assembly in parallel using [dsub](https://github.com/DataBiosphere/dsub). In the interests of saving some time we'll set up for computation of just two assemblies, but the same setup was used to do all 106 assemblies from the paper.
 
 #### Step 2a: Create a working directory
 
@@ -87,7 +87,7 @@ dsub \
   --logging gs://asm-ngs-$USER/project1/logs \
   --image staphb/skesa \
   --tasks submit_list_two.tsv \
-  --command   'skesa --sra_run \${ERR} --contigs_out \${ASM} --cores 6 ' \
+  --command   'skesa --sra_run ${ERR} --contigs_out ${ASM} --cores 6 ' \
   --min-ram 24 \
   --min-cores 6 \
   --wait
