@@ -41,4 +41,11 @@ Now you need to configure the sra-toolkit.
 ```
 vdb-config -i
 ```
+
+M for main
+E to Enable remote access
+G for GCP configuration
+r for report instance identity
+s for save
+x for exit
 **NEED SCREEN SHOT HERE**
