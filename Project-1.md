@@ -156,7 +156,7 @@ dsub \
   --logging gs://asm-ngs-$USER/project1/logs \
   --image staphb/ncbi-amrfinderplus \
   --tasks submit_list_two.tsv \
-  --command   'amrfinder --plus -O Acinetobacter_baumannii -n \${ASM} -o \${AMR}' \
+  --command   'amrfinder --plus -O Acinetobacter_baumannii -n ${ASM} -o ${AMR}' \
   --min-ram 3 \
   --min-cores 2 \
   --name amrfinder \
