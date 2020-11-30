@@ -30,7 +30,7 @@ cd ~/project1/step1
 
 #### Step 1b: Download the sequences
 
-In the interests of time we will only download two of them, but just remove the `| head -2` portion of the command below to download the full set of 106 FASTQ files listed in `singapore_samples_srafull.txt`
+In the interests of time we will only download two of them, but just remove the `| head -2` portion of the command below to download the full set of 105 FASTQ files listed in `singapore_samples_srafull.txt`
 
 ```bash
 mkdir fastq
