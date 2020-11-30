@@ -91,7 +91,35 @@ END
 ```
 You should have to wait 5-10 minutes for this to finish.  You might want to open a new SSH window and run the status check command (see the output of dsub)
 
+##### Submit lists for `dsub`
+
+Your submit_list.tsv should be in the following tab-delimited format
+```
+    cat submit_list_two.tsv
+```
+```
+--env ERR	--output ASM
+ERR3653785	gs://asm-ngs-feldgard/project1/step2/asm/ERR3653785.asm.fa
+ERR3653784	gs://asm-ngs-feldgard/project1/step2/asm/ERR3653784.asm.fa
+```
+
+There are three types of columns in the dsub "submit lists"
+`--env <NAME>` sets an enviornment variable
+`--input <NAME>` sets an environment variable with a path to an input file
+`--output <NAME>` sets an environment variable with a path to an output file
+
+So to read from the SRA files you downloaded you might create a submit list that looks like:
+
+```
+--input READ1  --input READ2	--output ASM
+gs://asm-ngs-feldgard/project1/step1/fastq/ERR3653785_1.fastq	gs://asm-ngs-feldgard/project1/step1/fastq/ERR3653785_2.fastq	gs://asm-ngs-feldgard/project1/step2/asm/ERR3653785.asm.fa
+```
+
+
 #### Step 2f: Copy the assemblies you just made from the bucket to your VM disk
+
+Once the assemblies are done we're ready to move on.
+
 ```bash
     # copy the assemblies from the bucket onto your local disk.
     mkdir asm
