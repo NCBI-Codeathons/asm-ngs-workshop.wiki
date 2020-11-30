@@ -90,6 +90,7 @@ dsub \
   --command   'skesa --sra_run ${ERR} --contigs_out ${ASM} --cores 6 ' \
   --min-ram 24 \
   --min-cores 6 \
+  --subnetwork default \
   --wait
 END
 ```
