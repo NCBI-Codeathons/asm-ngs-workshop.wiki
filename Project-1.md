@@ -125,6 +125,8 @@ You should have to wait 5-10 minutes for this to finish.  You might want to open
 
 ### Step 3: Run AMRFinderPlus on the assemblies
 
+As we did for the assemblies we're just going to run two, but by changing `submit_list_two.tsv` to `submit_list.tsv` you can run AMRFinderPlus on all of the assemblies.
+
 #### Step 3a:  Create directories
 ```bash
 mkdir ~/project1/step3
@@ -158,6 +160,7 @@ dsub \
   --min-ram 3 \
   --min-cores 2 \
   --name amrfinder \
+  --subnetwork default \
   --wait
 END
 ```
