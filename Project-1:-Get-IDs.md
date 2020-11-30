@@ -20,7 +20,7 @@ cd project1
 mkdir step1
 cd step1
     # copy in the biosample_result.csv
-    gsutil cp gs://pathogen-workhop-aprasad/project1/step1/biosample_result.csv $HOME/project1/step1
+    gsutil cp gs://asm-ngs/project1/step1/biosample_result.csv $HOME/project1/step1
 
     # copy the column of sample names from the supplimentary data 6 spreadsheet to singapore_sample_names.txt
     fgrep -f singapore_sample_names.txt biosample_result.csv | cut -f 8,9 -d, | tr ',' '\t' > singapore_samples_sra.txt
