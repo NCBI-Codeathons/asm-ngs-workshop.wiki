@@ -107,7 +107,7 @@ You should have to wait 5-10 minutes for this to finish.  You might want to open
 ```bash
     # copy the assemblies from the bucket onto your local disk.
     mkdir asm
-    gsutil -m cp gs://asm-ngs-$USER/acinetobacter/asm/* asm/
+    gsutil -m cp gs://asm-ngs-$USER/project1/step2/asm/* asm/
 ```
 
 #### You should now be able to see the FASTA assemblies you just created. 
