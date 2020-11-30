@@ -71,7 +71,7 @@ END
     # The assembly command. I like to create a script for easier editing and record-keeping, but you could type this on the commandline
         cat > assemble <<'END'
 dsub \
-  --provider local \
+  --provider google-cls-v2 \
   --project ncbi-pd-amr \
   --regions us-central1 \
   --logging gs://asm-ngs-$USER/project1/logs \
@@ -113,9 +113,6 @@ You should have to wait 5-10 minutes for this to finish.  You might want to open
 
 
 ### Step 3: Run AMRFinderPlus on the assemblies
-
-
-****_Switch to dsub_****
 
 #### Step 3a:  Create directories
 ```bash
