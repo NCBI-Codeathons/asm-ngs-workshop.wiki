@@ -18,7 +18,7 @@ We've done this task for you because it is complex, time consuming, and illustra
 cd ~/project1
 mkdir step1
 cd step1
-    gsutil cp gs://pathogen-workshop/project1/step1/singapore_samples_srafull.txt .
+    gsutil cp gs://asm-ngs/project1/step1/singapore_samples_srafull.txt .
 ```
 
 ### Step 2: Assemble isolates using SKESA
