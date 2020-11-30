@@ -86,7 +86,7 @@ END
         cat > assemble <<'END'
 dsub \
   --provider google-cls-v2 \
-  --project ncbi-pd-amr \
+  --project asm-ngs-workshop \
   --regions us-central1 \
   --logging gs://asm-ngs-$USER/project1/logs \
   --image staphb/skesa \
@@ -152,7 +152,7 @@ cd ~/project1/step3
         cat > run_amrfinder <<'END'
 dsub \
   --provider google-cls-v2 \
-  --project ncbi-pd-amr \
+  --project asm-ngs-workshop \
   --regions us-central1 \
   --logging gs://asm-ngs-$USER/project1/logs \
   --image staphb/ncbi-amrfinderplus \
