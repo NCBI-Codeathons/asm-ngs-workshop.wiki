@@ -18,14 +18,28 @@ gsutil mb gs://asm-ngs-$USER
 ```
 ### Step 1: Get the data
 
+#### Step 1a: Identify the accessions for the phenotyped _Acinetobacter baumannii_
+
 We've done this task for you because it is complex, time consuming, and illustrates a problem with the way data is included from many papers today. Little thought is given to how the data can be accessed even when it is "publicly available".  To get the dataset to do further analysis, here's what we did [[Project 1: Get IDs]]. You will just copy the processed list of accessions into a work directory
 
 ```bash
-mkdir ~/project1
-cd ~/project1
-mkdir step1
-cd step1
+mkdir -p ~/project1/step1
+cd ~/project1/step1
     gsutil cp gs://pathogen-workshop/project1/step1/singapore_samples_srafull.txt .
+```
+
+#### Step 1b: Download the sequences
+
+In the interests of time we will only download two of them, but just remove the `| head -2` portion of the command below to download the full set of 106 FASTQ files listed in `singapore_samples_srafull.txt`
+
+```bash
+mkdir fastq
+
+for acc in `cut -f 3 singapore_samples_srafull.txt | head -2`
+do 
+    prefetch $acc 
+    fasterq-dump $acc -O fastq
+done
 ```
 
 ### Step 2: Assemble isolates using SKESA
