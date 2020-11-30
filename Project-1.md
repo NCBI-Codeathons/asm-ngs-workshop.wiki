@@ -247,6 +247,8 @@ cd ~/project1/step6
 ```
 
 #### Step 6b: Merge tables
+The paper uses identifiers instead of accessions for the phenotypes, so we need to link the SRA accessions associated with the AMRFinderPlus results with the identifiers from the supplementary data. We created this linkage in step 1 so we can use it here.
+
 ```bash
     
     # link in files from previous steps
