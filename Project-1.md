@@ -211,8 +211,8 @@ cd ~/project1/step5
     ln -s ../step1/singapore_samples_srafull.txt .
 
     # get script to convert AMRFinderPlus results to phenotype predictions for comparison
-    wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/acinetobacter_amrfinder2phenotype.pl
-    wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/subclass2phenotype.tab
+    wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/acinetobacter_amrfinder2phenotype.pl
+    wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/subclass2phenotype.tab
     chmod 755 acinetobacter_amrfinder2phenotype.pl
 ```
 
