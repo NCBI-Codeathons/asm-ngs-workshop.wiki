@@ -12,10 +12,6 @@ Paste in the following command and follow the instructions.
 gcloud auth login
 ```
 
-#### Create a bucket for the workshop
-```bash
-gsutil mb gs://asm-ngs-$USER
-```
 ### Step 1: Get the data
 
 #### Step 1a: Identify the accessions for the phenotyped _Acinetobacter baumannii_
