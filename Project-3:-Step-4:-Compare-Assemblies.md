@@ -11,8 +11,7 @@ cd ~/project2/step4
     chmod 755 calc_snpcounts.sh
 
     # Compare all s6 genomes to all Kuwaiti genomes
-    # Num to run in parallel. Threads for Mummer are set to 2
-    NUM_PROCS=5
+    NUM_PROCS=5 # Num to run in parallel. Threads for Mummer are set to 2 in calc_snpcounts.sh
     date
     for s6 in s6/*
     do
