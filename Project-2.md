@@ -71,7 +71,7 @@ You can upload to your bucket using the web interface (see https://console.cloud
 
 ```bash
     # get genome list
-    for asm in ncbi-genomes-*/*.fna
+    for asm in asm_kuwait/*.fna
     do
         basename $asm _genomic.fna
     done > kuwaiti.genome.ids 
