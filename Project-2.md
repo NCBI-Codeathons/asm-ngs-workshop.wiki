@@ -77,7 +77,7 @@ You can upload to your bucket using the web interface (see https://console.cloud
 
 ### Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
 
-This step is time consuming since we didn't parallelize it, though comparing assemblies to each-other is a "massively parallel" task that will parallelize well. You can see what we did to run all of them serially in [[Project3: Step 4: Compare Assemblies]].
+This step is time consuming since we didn't parallelize it, though comparing assemblies to each-other is a "massively parallel" task that will parallelize well. You can see what we did to run all of them serially in [[Project 3: Step 4: Compare Assemblies]].
 
 We'll just copy in the parallelized assemblies
 
