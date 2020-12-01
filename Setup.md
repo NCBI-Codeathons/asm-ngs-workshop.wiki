@@ -34,7 +34,7 @@ Once you can log into that VM you should create a Cloud Storage Bucket for the w
 ```
 gsutil mb gs://asm-ngs-$USER
 ```
-
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/bucket.png)
 Now you need to configure the sra-toolkit. 
 
 ```
