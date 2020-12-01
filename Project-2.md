@@ -77,7 +77,7 @@ You can upload to your bucket using the web interface (see https://console.cloud
 
 ### Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
 
-This step is time consuming since we didn't parallelize it across servers, only across processors. I encourage you to check out what we did in [[Project 3: Step 4: Compare Assemblies]] because it's another technique for parallelization across cores on a single machine using xargs. 
+This step is time consuming since we didn't parallelize it across servers, only across processors. I encourage you to check out what we did in [[Project 2: Step 4: Compare Assemblies]] because it's another technique for parallelization across cores on a single machine using xargs. 
 
 #### Step 4a: Create working directory
 ```bash
@@ -87,7 +87,7 @@ cd ~/project2/step4
 
 #### Step 4b: Copy in the SNP counts 
 
-To calculate them (it'll take a little while, so we'll skip it for this workshop) see [[Project 3: Step 4: Compare Assemblies]]
+To calculate them (it'll take a little while, so we'll skip it for this workshop) see [[Project 2: Step 4: Compare Assemblies]]
 
 ```bash
 gsutil cp gs://asm-ngs/project2/step4/s6.kuwaiti.snpcounts .
