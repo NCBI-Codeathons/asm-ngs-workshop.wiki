@@ -1,8 +1,10 @@
  ```
+mkdir ~/project2/step4
+cd ~/project2/step4
     ## this is a simple serial comparison, these should be pre-computed
     ## use nucmer to generate delta file, then show-snps for the SNPs file, then coarse-grain parse the SNPs file
     ln -s ../step2/s6 .
-    ln -s ../step3/ncbi-genomes-* ./kuwaiti
+    ln -s ../step3/asm_kuwait ./kuwaiti
 
     # Compare all s6 genomes to all Kuwaiti genomes
     > s62kuwaiti.snpcounts
