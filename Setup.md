@@ -10,7 +10,28 @@ Log in using the email address and credentials you should have been emailed.
 
 ### Select project *asm-ngs-workshop*
 
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/projectlogin.png)
+
 ### Create a VM based on the asm-ngs-workshop image.
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm1.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm2.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm3.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm4.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm5.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm6.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm7.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm8.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm9.png)
+
 
 1. Name your VM: asm-ngs-<username> 
     Use the user name from the email address you provided us to setup for the workshop
@@ -41,6 +62,11 @@ Now you need to configure the sra-toolkit.
 ```
 vdb-config -i
 ```
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb1.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb2.png)
+
 
 M for main
 E to Enable remote access
