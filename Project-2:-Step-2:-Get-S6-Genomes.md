@@ -38,15 +38,12 @@ cd ~/project2/step2
     done
 ```
 
-### Copy the assemblies to a bucket and clean up
+### Clean up extra files
 
 ```bash
     # clean up excess assemblies
     rm -r home
     rm 21229971
-
-# gsutil -m cp -r s6 gs://asm-ngs/project2/step2/
-
 ```
 
 
