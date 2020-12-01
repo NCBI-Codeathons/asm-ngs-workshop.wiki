@@ -107,13 +107,15 @@ Hmmm... One isolate in s6 (g_4719) looks close to lots of the Kuwaiti isolates..
 
 But the others do not
 
+#### Step 4d: Look at the distances of the rest of the isolates to see what we can conclude
+
 ```bash
 sort -k3,3n s6.kuwaiti.snpcounts | grep -v g_4719 | less
 ```
 
 The next nearest neighbor is hundreds of SNPs away.
 
-Lets check on the sizes of the assemblies
+#### Step 4e: Lets check on the sizes of the assemblies
 
 ```bash
     ln -s ../step2/s6 .
@@ -127,7 +129,20 @@ Lets check on the sizes of the assemblies
 
     less s6.sizes
 ```
+#### Step 4f: Alternative, use samtools faidx
+
+```bash
+    ln -s ../step2/s6 .
+
+for asm in s6/* ; do samtools faidx $asm ; done
+
+for asm in `ls s6/*fai` ; do echo $asm && awk '{ SUM += $2} END { print SUM}' $asm  ; done >>s6.other.sizes
+    less s6.other.sizes
+```
+
 If we look at g_4719 the size of the assembly is 2.9 Mb instead of ~4 Mb like the others, so there is likely an issue with that assembly that could explain the low SNP count.
+
+## Step 4g: check rest of SNP counts
 
 Lets look at the rest
 
