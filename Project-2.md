@@ -105,7 +105,11 @@ sort -k3,3n s6.kuwaiti.snpcounts | head
 
 Hmmm... One isolate in s6 (g_4719) looks close to lots of the Kuwaiti isolates...
 
-But if we look back at the tree in pathogen detection (https://www.ncbi.nlm.nih.gov/pathogens/isolates/#PRJNA380997) the Kuwaiti isolates are not in the same SNP cluster, which implies that they are not *that* closely related to each other. This doesn't make sense.
+But the others do not
+
+```bash
+sort -k3,3n s6.kuwaiti.snpcounts | grep -v g_4719 | less
+``
 
 Lets check on the sizes of the assemblies
 
