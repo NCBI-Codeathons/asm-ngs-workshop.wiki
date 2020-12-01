@@ -28,9 +28,7 @@ Log in using the email address and credentials you should have been emailed.
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm7.png)
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm8.png)
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm9.png)
 
 
 1. Name your VM: asm-ngs-<username> 
@@ -48,7 +46,9 @@ Log in using the email address and credentials you should have been emailed.
 
 It will take a few minutes to create the new VM. Once it is running click the *SSH* button to the right of the VM list.
 
-**NEED SCREEN SHOT HERE**
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm8.png)
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm9.png)
 
 Once you can log into that VM you should create a Cloud Storage Bucket for the workshop with the following command.
 
@@ -64,7 +64,7 @@ vdb-config -i
 ```
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb1.png)
-
+-----------------------------------------------------------------------------------
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb2.png)
 
 
