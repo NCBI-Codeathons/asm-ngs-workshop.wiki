@@ -126,5 +126,5 @@ Lets look at the rest
 ```bash
 sort -k 3,3n s6.kuwaiti.snpcounts | d2l
 ```
-SNP counts for the remaining s6 isolates are in the hundreds-thousands. 
+SNP counts for the remaining s6 isolates are in the hundreds to thousands. 
 
