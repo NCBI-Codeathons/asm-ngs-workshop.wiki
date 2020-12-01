@@ -64,6 +64,13 @@ Paste in the following command and follow the instructions.
 gcloud auth login
 ```
 
+### Make sure your environment is up to date for the workshop
+
+```bash
+cp /etc/skel/.bashrc ~/
+source ~/.bashrc
+```
+
 ### Setup is done. 
 
-[Project 1] to continue to project 1
+[[Project 1]] to continue to project 1
