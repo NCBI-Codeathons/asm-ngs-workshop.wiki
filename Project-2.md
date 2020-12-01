@@ -109,7 +109,9 @@ But the others do not
 
 ```bash
 sort -k3,3n s6.kuwaiti.snpcounts | grep -v g_4719 | less
-``
+```
+
+The next nearest neighbor is hundreds of SNPs away.
 
 Lets check on the sizes of the assemblies
 
