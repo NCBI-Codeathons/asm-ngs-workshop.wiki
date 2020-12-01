@@ -38,7 +38,7 @@ cd ~/project2/step2
     done
 ```
 
-### Clean up extra files
+#### Clean up extra files
 
 ```bash
     # clean up excess assemblies
