@@ -4,12 +4,11 @@ A few basic things need to be set up before we can get to the actual work. In th
 
 Go to https://console.cloud.google.com
 
+### Log in
+
+Log in using the email address and credentials you should have been emailed.
+
 ### Select project *asm-ngs-workshop*
-
-### Log into console.cloud.google.com
-
-
-
 
 ### Create a VM based on the asm-ngs-workshop image.
 
