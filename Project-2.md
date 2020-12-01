@@ -6,6 +6,9 @@ In this exercise we will examine one of the clades of _Acinetobacter baumannii_ 
 
 [Figure 5](https://www.nature.com/articles/s41591-020-0894-4/figures/5) describes several organisms. The phylogenetic trees presented represent clusters of related isolates. The s6 cluster for Acinetobacter baumannii A branch in the [Figure 5c](https://www.nature.com/articles/s41591-020-0894-4/figures/5) tree is described in the paper as being related to isolates from another study.
 
+__________________
+SHOW SLIDES
+____________
 ### Step 2: Obtain the cluster s6 genomes from the hybrid assembly file.
 
 We've done this task for you because it is complex, time consuming, and illustrates a problem with the way data is included from many papers today. To get the dataset to do further analysis, we've created a separate page listing what we did: [[Project 2: Step 2: Get S6 Genomes]].
