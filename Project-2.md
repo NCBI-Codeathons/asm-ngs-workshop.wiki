@@ -79,7 +79,7 @@ You can upload to your bucket using the web interface (see https://console.cloud
 
 This step is time consuming since we didn't parallelize it, though comparing assemblies to each-other is a "massively parallel" task that will parallelize well. You can see what we did to run all of them serially in [[Project3: Step 4: Compare Assemblies]].
 
-We'll just copy in the parallelized assemblies
+We'll just copy in the SNP counts.
 
 ```bash
 mkdir ~/project2/step4
