@@ -142,7 +142,7 @@ for asm in `ls s6/*fai` ; do echo $asm && awk '{ SUM += $2} END { print SUM}' $a
 
 If we look at g_4719 the size of the assembly is 2.9 Mb instead of ~4 Mb like the others, so there is likely an issue with that assembly that could explain the low SNP count.
 
-## Step 4g: check rest of SNP counts
+### Step 4g: check rest of SNP counts
 
 Lets look at the rest
 
@@ -151,3 +151,6 @@ sort -k 3,3n s6.kuwaiti.snpcounts | d2l
 ```
 SNP counts for the remaining s6 isolates are in the hundreds to thousands. 
 
+### Step 5. Generate phylogenetic tree.
+
+ADD PLACEHOLDER ABOUT OPTIONAL STEPS USING PARSNP 
