@@ -147,7 +147,7 @@ If we look at g_4719 the size of the assembly is 2.9 Mb instead of ~4 Mb like th
 Lets look at the rest
 
 ```bash
-sort -k 3,3n s6.kuwaiti.snpcounts | d2l
+sort -k 3,3n s6.kuwaiti.snpcounts | grep -v g_4719| d2l
 ```
 SNP counts for the remaining s6 isolates are in the hundreds to thousands. 
 
