@@ -2,7 +2,7 @@ In this exercise we will examine one of the clades of _Acinetobacter baumannii_ 
 
 ### Step 1: Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
 
-[Figure 5](https://www.nature.com/articles/s41591-020-0894-4/figures/5) describes several organisms. The phylogenetic trees presented represent clusters of related isolates. The s6 cluster for Acinetobacter baumannii is described in the paper as being related to isolates from another study.
+[Figure 5](https://www.nature.com/articles/s41591-020-0894-4/figures/5) describes several organisms. The phylogenetic trees presented represent clusters of related isolates. The s6 cluster for Acinetobacter baumannii A branch in the [Figure 5c](https://www.nature.com/articles/s41591-020-0894-4/figures/5) tree is described in the paper as being related to isolates from another study.
 
 ### Step 2: Obtain the cluster s6 genomes from the hybrid assembly file.
 
@@ -77,17 +77,54 @@ You can upload to your bucket using the web interface (see https://console.cloud
 
 ### Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
 
-This step is time consuming since we didn't parallelize it, though comparing assemblies to each-other is a "massively parallel" task that will parallelize well. You can see what we did to run all of them serially in [[Project 3: Step 4: Compare Assemblies]].
+This step is time consuming since we didn't parallelize it across servers, only across processors. I encourage you to check out what we did in [[Project 3: Step 4: Compare Assemblies]] because it's another technique for parallelization across cores on a single machine using xargs. 
 
-We'll just copy in the parallelized assemblies
-
+#### Step 4a: Create working directory
 ```bash
 mkdir ~/project2/step4
 cd ~/project2/step4
 ```
 
+#### Step 4b: Copy in the SNP counts 
+
+To calculate them (it'll take a little while, so we'll skip it for this workshop) see [[Project 3: Step 4: Compare Assemblies]]
+
 ```bash
-gsutil cp 
+gsutil cp gs://asm-ngs/project2/step4/s6.kuwaiti.snpcounts .
 ```
-    
+
+#### Step 4c: Look at the distances to see what we can conclude
+
+First lets check out what the SNP distances look like.
+
+```bash
+sort -k3,3n s6.kuwaiti.snpcounts | head
+```
+
+Hmmm... One isolate in s6 (g_4719) looks close to lots of the Kuwaiti isolates...
+
+But if we look back at the tree in pathogen detection (https://www.ncbi.nlm.nih.gov/pathogens/isolates/#PRJNA380997) the Kuwaiti isolates are not in the same SNP cluster, which implies that they are not *that* closely related to each other. This doesn't make sense.
+
+Lets check on the sizes of the assemblies
+
+```bash
+    ln -s ../step2/s6 .
+
+    # Calculate the lengths of the assemblies
+    for asm in s6/*
+    do
+        echo -n $asm$'\t'
+        fgrep -v '>'  $asm | perl -pe 's/\s*//' | wc -c
+    done | sort -k 2,2n > s6.sizes
+
+    less s6.sizes
+```
+If we look at g_4719 the size of the assembly is 2.9 Mb instead of ~4 Mb like the others, so there is likely an issue with that assembly that could explain the low SNP count.
+
+Lets look at the rest
+
+```bash
+sort -k 3,3n s6.kuwaiti.snpcounts | d2l
+```
+SNP counts for the remaining s6 isolates are in the hundreds-thousands. 
 
