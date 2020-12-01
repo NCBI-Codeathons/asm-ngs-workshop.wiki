@@ -1,4 +1,6 @@
-In this exercise we will examine one of the clades of _Acinetobacter baumannii_ that the text of the paper says is related to another set of isolates sequenced in Kuwait.
+# Examine relationships between a clade in the paper and isolates it claims are related
+
+In this exercise we will examine one of the clades of _Acinetobacter baumannii_ that the text of the paper says is related to another set of isolates sequenced in Kuwait using sequences available at NCBI Pathogen Detection.
 
 ### Step 1: Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
 
