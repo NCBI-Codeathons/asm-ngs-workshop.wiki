@@ -16,9 +16,11 @@ Log in using the email address and credentials you should have been emailed.
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm1.png)
 
--------------------------------------
+----------------------------------------------------------------
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm2.png)
+
+_________________________________________________________
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm3.png)
 
