@@ -28,7 +28,7 @@ done
 
 ### Step 2: Assemble isolates using SKESA
 
-We've used [SKESA](https://github.com/ncbi/skesa) to assemble the isolates because it is a fast and high-accuracy assembler. You could use another, more thorough assembler such as SPAdes to gain some additional sequence, but at the cost of some expense and accuracy.
+We've used [SKESA](https://github.com/ncbi/skesa) to assemble the isolates because it is a fast and high-accuracy assembler. You could use another, more thorough assembler such as SPAdes to gain some additional sequence, but at the cost of some time, accuracy, and expense.
 
 We're going to set you up to do an assembly in parallel using [dsub](https://github.com/DataBiosphere/dsub). In the interests of saving some time we'll set up for computation of just two assemblies, but the same setup was used to do all 106 assemblies from the paper.
 
