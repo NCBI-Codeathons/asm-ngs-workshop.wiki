@@ -58,7 +58,7 @@ gsutil -m cp -r gs://asm-ngs/project3/step3/plasmids .
 
 #### Step 3b: Extract reads likely aligning to the plasmids using ReadFinder
 
-[NCBI ReadFinder](https://github.com/ncbi/ReadFinder) is a new tool (not yet released, but soon) that identifies Illumina reads that are likely to align closely to a reference based on shared tiled kmers.
+[NCBI ReadFinder](https://github.com/morgulis/ReadFinder) is a new tool (not yet officially released) that identifies Illumina reads that are likely to align closely to a reference based on shared tiled kmers.
 
 First index the reference plasmids
 ```bash 
@@ -80,8 +80,6 @@ do
     echo $acc 
     prefetch $acc  # speeds up access
     readfinder -A search -d plasmids.ref --prescreen --keep-db-loaded -t 8 -F sra -i $acc -o $acc.plasmids.readfinder
-    #fasterq-dump $acc
-    #readfinder -A search -d plasmids.ref --prescreen --keep-db-loaded -F fastq -1 ${acc}_1.fastq -2 ${acc}_2.fastq -o $acc.plasmids.readfinder
 done
 date
 ```

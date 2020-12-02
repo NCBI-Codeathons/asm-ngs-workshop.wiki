@@ -53,31 +53,31 @@ You can upload to your bucket using the web interface (see https://console.cloud
 #### Step 3b: Copy from your bucket (or copy from ours)
 
 ```bash
-    gsutil cp gs://asm-ngs/project2/step3/genome_assemblies_genome_fasta.tar .
+gsutil cp gs://asm-ngs/project2/step3/genome_assemblies_genome_fasta.tar .
 ```
 
 #### Step 3c: Unpack the Kuwaiti assemblies
 ```bash
-    tar xvf genome_assemblies_genome_fasta.tar
+tar xvf genome_assemblies_genome_fasta.tar
 
-    # get the directory name
-    asmdir=`ls -tr | grep ncbi-genomes-202`
+# get the directory name
+asmdir=`ls -tr | grep ncbi-genomes-202`
 
-    # rename it to something relevant
-    mv $asmdir asm_kuwait
+# rename it to something relevant
+mv $asmdir asm_kuwait
 
-    # uncompress the FASTA files
-    gzip -d asm_kuwait/*.fna.gz
+# uncompress the FASTA files
+gzip -d asm_kuwait/*.fna.gz
 ```
 
 #### Step 3d: Get a list of the Kuwaiti assemblies
 
 ```bash
-    # get genome list
-    for asm in asm_kuwait/*.fna
-    do
-        basename $asm _genomic.fna
-    done > kuwaiti.genome.ids 
+# get genome list
+for asm in asm_kuwait/*.fna
+do
+    basename $asm _genomic.fna
+done > kuwaiti.genome.ids 
 ```
 
 ### Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
