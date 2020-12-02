@@ -10,31 +10,36 @@ We're going to be looking more closely at a subset of the runs listed here:
 
 |Date of Collection | Sample ID | Timepoint Hospital | Floor | Ward Type        | Ward/Room Number |   Sample Type  | Bed Number | Surface Material | Illumina Library ID | SRR             |
 | ----------------- | --------- | ------------------ | ----- | ---------------- | ---------------- | -------------- | ---------- | ---------------- | ------------------- | --------------- |
+|        2017-11-28 | HMBR127_02|         2          |     8 | Isolation room   |                3 | Bed Rail       |            | Plastic          | WEE037              |      ERR3209766 |
 |        2017-11-24 | HMBR133   |         1          |    11 | Isolation room   |                5 | Bed Rail       |            | Plastic          | WEE039              |      ERR3209768 |
 |        2017-11-23 | HMBL103   |         1          |     7 | Standard         |                3 | Bedside Locker | 5          | Wood             | WEE120              |      ERR3209849 |
-|        2017-11-24 | HMST007   |         1          |     9 | MDRO             |                3 | Sink Trap      |            | Metal            | WEE237              |      ERR3209966 |
-|        2017-11-28 | HMBR127_02|         2          |     8 | Isolation room   |                3 | Bed Rail       |            | Plastic          | WEE037              |      ERR3209766 |
-|        2017-11-28 | HMA001_02 |         2          |     7 | MDRO             |                1 | Aerator        |            | Metal            | WEE125              |      ERR3209854 |
+
+
+#### Step 2a: Create working directory
+
+```bash
+mkdir -p ~/project3/step2
+cd ~/project3/step2
+```
 
 #### Let's run a query using Google BigQuery to search the stat data
 
-#### Step 2a: Check out the structure of the STAT tool data:
+#### Step 2b: Check out the structure of the STAT tool data:
 
 ```bash
-bq show --format=prettyjson nih-sra-datastore:sra_tax_analysis_tool.tax_analysis
+    bq show --format=prettyjson nih-sra-datastore:sra_tax_analysis_tool.tax_analysis
 ```
 
-#### Step 2b: Run a query against that datastore
+#### Step 2c: Run a query against that datastore
 
 ```bash
-wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project3/check_stat.sql
-bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
+    wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project3/check_stat.sql
+    bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
 ```
 
 ### Step 3: Assemble plasmids
 
 These are metagenomics datasets, and therefore not appropriate to be assembled using SKESA. Instead we will use a new tool called readfinder to extract reads based on particular references and run another new tool, the reference guided assembler SAUTE, to assemble them using the plasmid references as baits.
-
 
 
 ```bash
@@ -47,7 +52,8 @@ cd ~/project3/step3
 In order to obtain some interesting references, we will use some plasmid sequences generated during this study. We have done this for you, but see [[Project 3: Step 3a: Get plasmid sequences]] for how we did it
 
 ```bash
-gsutil cp gs://asm-ngs/project2/step3/plasmid_references.fasta .
+gsutil cp gs://asm-ngs/project3/step3/plasmid_references.fasta .
+gsutil -m cp -r gs://asm-ngs/project3/step3/plasmids .
 ```
 
 #### Step 3b: Extract reads likely aligning to the plasmids using readfinder
@@ -62,6 +68,7 @@ readfinder -A mkdb -i plasmid_references.fasta -o plasmids.ref
 Now iterate over the 5 metagenomic readsets and generate a file of extracted reads to speed up the assembly
 
 ```bash
+date
 cat > sra.acc <<END
 ERR3209766
 ERR3209768
@@ -74,43 +81,110 @@ do
     prefetch $acc  # speeds up access
     readfinder -A search -d plasmids.ref -F sra -i $acc -o $acc.plasmids.readfinder 
 done
+date
 ```
+
+---
+Go to slides
+---
+
 
 #### Step 3c: Assemble the reads with SAUTE
 
 SAUTE is a guided assembler developed by the same developer as SKESA that assembles reads that align to a reference, and can extend out from there using similar techniques to SKESA. It has not been publicly release yet, but it should be shortly.
 
 ```bash
+# first get a list of reference plasmids from the reference plasmid FASTA file
+fgrep '>' plasmid_references.fasta | tr -d '>' > plasmid.list
+```
 
+#### Try a guided assembly for for each of the reference plasmids on each of the SRA accessions
+
+Note that the reads were already prefetched by the process above. 
+
+```bash
 for acc in `cat sra.acc`
 do 
     for plasmid in `cat plasmid.list`
     do
         saute --targets ./plasmids/$plasmid.fna --reads $acc.plasmids.readfinder --gfa $acc.$plasmid.gfa \
-            --all_variants $acc.plasmids.all.fa --extend_ends  --max_variants 1 \
+            --all_variants $acc.$plasmid.all.fa --extend_ends  --max_variants 1 \
             --target_coverage 0.1 
     done
 done
-```
-
-#### Step 4: Check which readsets produced guided assemblies for each plasmid
-
-```bash
-
 
 ```
 
-#### Step 5: Check how well the assemblies cover plasmid p_1687
+#### Step 3d: Check which readsets produced guided assemblies for each plasmid
 
 ```bash
-mkdir ~/project3/step5
-cd ~/project3/step5
+ls -l *.all.fa
+```
 
-    # link in the plasmids directory
-    ln -s ../step3/plasmids .
+It looks like there are plasmid assemblies from ERR3209766 and ERR3209768 to p_1687 and p_83.
 
-    # link in the assemblies from p_1687
-    ln -s ../step3/#########
+We'll take a closer look at p_1687 (it turns out the two plasmids are pretty similar)
 
-    makeblastdb -in plasmids/p_1687.fna -dbtype nucl
-    blastn -query
+### Step 4: How much of p_1687 is covered by assemblies?
+
+#### Step 4a: Make working directories and link in files we need
+
+```bash
+mkdir -p ~/project3/step4
+cd ~/project3/step4
+
+    ln -s ../step4/*.all.fa .
+    ln -s ../step4/plasmids .
+```
+
+#### Step 4b: blast assemblies against plasmid references
+
+We're just going to use a simple blast to get a quick view on how much of the plasmid is covered.
+
+```bash
+blastn -query ERR3209766.p_1687.all.fa -subject plasmids/p_1687.fna -out ERR3209766.p_1687.bls \
+           -outfmt '6 std qlen slen' -word_size 256
+blastn -query ERR3209768.p_1687.all.fa -subject plasmids/p_1687.fna -out ERR3209768.p_1687.bls \
+           -outfmt '6 std qlen slen' -word_size 256
+```
+
+If you're not used to the tab-formatted blast output, you can see with `blastn -help` how to control what fields are shown.
+To make interpretation easier we add a header line.
+
+```bash
+H=`echo 'qaccver saccver pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen slen' | tr ' ' '\t'`
+(echo "$H"; sort -nrk4 ERR3209766.p_1687.bls) | d2f | head
+```
+
+You should see something like:
+```
+qaccver             saccver  pident   length  mismatch  gapopen  qstart  qend    sstart  send    evalue     bitscore   qlen    slen
+p_1687:1:1:6373207  p_1687   99.050   101865  310       531      86344   188208  78190   179396  0.0        1.821e+05  188208  195980
+p_1687:1:1:6373207  p_1687   98.980   78633   221       482      7476    86106   1       78054   0.0        1.402e+05  188208  195980
+p_1687:1:1:6373207  p_1687   99.237   7475    17        36       1       7475    188546  195980  0.0        13452      188208  195980
+p_1687:1:1:6373207  p_1687   98.970   1359    7         7        176222  177580  153647  154998  0.0        2425       188208  195980
+p_1687:1:1:6373207  p_1687   98.896   1359    11        4        162321  163679  167458  168812  0.0        2423       188208  195980
+p_1687:1:1:6373207  p_1687   99.394   825     2         3        7963    8786    186387  187209  0.0        1493       188208  195980
+p_1687:1:1:6373207  p_1687   99.513   821     2         2        169243  170063  186391  187209  0.0        1493       188208  195980
+p_1687:1:1:6373207  p_1687   99.391   821     2         3        7967    8787    182152  182969  0.0        1485       188208  195980
+p_1687:1:1:6373207  p_1687   99.391   821     2         3        169244  170064  182152  182969  0.0        1485       188208  195980
+```
+
+Two of the assemblies almost completely tile p_1687 (suggesting the same plasmid was present in both environments), but not in the third metagenome.
+
+
+
+14. Examine the metadata for the two metagenome samples
+
+15. Note that they come from different floors and isolation wards, but from a similar environment, a bed rail, suggesting spread of a potential ARGS via same plasmid backbone in different parts of the hospital
+
+16. The p_83 plasmid is similar
+
+17. None of the other metagenomics samples generated assemblies using the individual plasmids
+
+18. The third plasmid did not generate any assemblies against any of the metagenomes
+
+#### grep p_1687 ./hospital_microbiome/tables/antibiotics_gene_linkage.plasmid.tsv
+
+Try doing the same for the other sample
+
