@@ -39,7 +39,7 @@ cd ~/project3/step2
 
 ### Step 3: Assemble plasmids
 
-These are metagenomics datasets, and therefore not appropriate to be assembled using SKESA. Instead we will use a new tool called readfinder to extract reads based on particular references and run another new tool, the reference guided assembler SAUTE, to assemble them using the plasmid references as baits.
+These are metagenomics datasets, and therefore not appropriate to be assembled using SKESA. Instead we will use a new tool called ReadFinder to extract reads based on particular references and run another new tool, the reference guided assembler SAUTE, to assemble them using the plasmid references as baits.
 
 
 ```bash
@@ -56,13 +56,13 @@ gsutil cp gs://asm-ngs/project3/step3/plasmid_references.fasta .
 gsutil -m cp -r gs://asm-ngs/project3/step3/plasmids .
 ```
 
-#### Step 3b: Extract reads likely aligning to the plasmids using readfinder
+#### Step 3b: Extract reads likely aligning to the plasmids using ReadFinder
 
-[NCBI ReadFinder](https://github.com/ncbi/ReadFinder) is a new (not yet released, but soon) tool that identifies Illumina reads that are likely to align closely to a reference based on shared tiled kmers.
+[NCBI ReadFinder](https://github.com/ncbi/ReadFinder) is a new tool (not yet released, but soon) that identifies Illumina reads that are likely to align closely to a reference based on shared tiled kmers.
 
 First index the reference plasmids
 ```bash 
-readfinder -A mkdb -i plasmid_references.fasta -o plasmids.ref
+readfinder -A mkdb -i plasmid_references.fasta --mkidx --mkws -o plasmids.ref
 ```
 
 Now iterate over the 5 metagenomic readsets and generate a file of extracted reads to speed up the assembly
@@ -79,15 +79,16 @@ for acc in `cat sra.acc`
 do 
     echo $acc 
     prefetch $acc  # speeds up access
-    readfinder -A search -d plasmids.ref -F sra -i $acc -o $acc.plasmids.readfinder 
+    readfinder -A search -d plasmids.ref --prescreen --keep-db-loaded -t 8 -F sra -i $acc -o $acc.plasmids.readfinder
+    #fasterq-dump $acc
+    #readfinder -A search -d plasmids.ref --prescreen --keep-db-loaded -F fastq -1 ${acc}_1.fastq -2 ${acc}_2.fastq -o $acc.plasmids.readfinder
 done
 date
 ```
 
----
+____________
 Go to slides
-
----
+____________
 
 
 #### Step 3c: Assemble the reads with SAUTE
