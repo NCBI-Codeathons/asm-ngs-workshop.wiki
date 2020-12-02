@@ -91,6 +91,11 @@ END
 ```
 You should have to wait 5-10 minutes for this to finish.  You might want to open a new SSH window and run the status check command (see the output of dsub)
 
+_______
+SHOW SLIDES
+_____________
+
+
 ##### Submit lists for `dsub`
 
 Your submit_list.tsv should be in the following tab-delimited format
@@ -185,6 +190,9 @@ END
 ```bash
         time bash -x run_amrfinder 2>&1 | tee run_amrfinder.out
 ```
+______________
+SHOW SLIDES
+________________
 
 #### Step 3e: Copy amrfinder files from bucket to local disk
 ```bash
@@ -293,3 +301,7 @@ END
 ```
 
 ### Discuss findings
+
+_________
+SHOW SLIDES
+___________
