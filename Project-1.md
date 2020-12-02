@@ -26,11 +26,19 @@ do
 done
 ```
 
+Notice that the `prefetch` created a directory for each accession with a special SRA formatted file in it. `fasterq-dump` then extracts the sequences in fastq format from that file. 
+
 ### Step 2: Assemble isolates using SKESA
 
-We've used [SKESA](https://github.com/ncbi/skesa) to assemble the isolates because it is a fast and high-accuracy assembler. You could use another, more thorough assembler such as SPAdes to gain some additional sequence, but at the cost of some time, accuracy, and expense.
+We've used [SKESA](https://github.com/ncbi/skesa) to assemble the isolates
+because it is a fast and high-accuracy assembler. You could use another, more
+thorough assembler such as SPAdes to gain some additional sequence, but at the
+cost of some time, accuracy, and expense.
 
-We're going to set you up to do an assembly in parallel using [dsub](https://github.com/DataBiosphere/dsub). In the interests of saving some time we'll set up for computation of just two assemblies, but the same setup was used to do all 106 assemblies from the paper.
+We're going to set you up to do an assembly in parallel using
+[dsub](https://github.com/DataBiosphere/dsub). In the interests of saving some
+time we'll set up for computation of just two assemblies, but the same setup
+was used to assemble all 105 genomes from the paper.
 
 #### Step 2a: Create a working directory
 
@@ -42,26 +50,22 @@ cd step2
 
 #### Step 2b: Link in the sample accession file from the previous step
 ```bash
-    # Link in the sample accession file (from the previous step)
-    ln -s ../step1/singapore_samples_srafull.txt
+# Link in the sample accession file (from the previous step)
+ln -s ../step1/singapore_samples_srafull.txt
 ```
 
 #### Step 2c: Create the submit_list.tsv file which is used to tell `dsub` what parameters to parallelize
+
 ```bash
-    # Small script to create the submit_list.tsv file for dsub
-    cat <<END > create_submit_list.sh
-cut -f 3 singapore_samples_srafull.txt \
-| perl -ne 'BEGIN { print "--env ERR\t--output ASM\n" }
-        chomp;
-        print join("\t",
-                "\$_",
-                "gs://asm-ngs-$USER/project1/step2/asm/\$_.asm.fa"), "\n"
-        '
-END
-    bash create_submit_list.sh > submit_list.tsv
- 
-    # For the workshop we want to just run two assemblies
-    head -3 submit_list.tsv > submit_list_two.tsv 
+# Get a small script to create the submit_list.tsv file for dsub
+curl -O https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/create_submit_list.sh
+bash create_submit_list.sh > submit_list.tsv
+```
+
+```bash
+# For the workshop we want to just run two assemblies
+head -3 submit_list.tsv > submit_list_two.tsv 
+cat submit_list_two.tsv
 ```
 
 #### Step 2d: Create the dsub command to perform the assembly
@@ -85,13 +89,14 @@ END
 
 #### Step 2e: Run the assembly command
 ```bash
-    # Run the assemblies in parallel on new VMs using dsub
-    # You should see new VMs created and running in the VM instances list
-    time bash -x assemble 2>&1 > assemble.out
+# Run the assemblies in parallel on new VMs using dsub
+time bash -x assemble 2>&1 > assemble.out
+# You should see new VMs created and running in the VM instances list
 ```
-You should have to wait 5-10 minutes for this to finish.  You might want to open a new SSH window and run the status check command (see the output of dsub)
 
-_______
+You should have to wait 5-10 minutes for this to finish. You might want to open a new SSH window and run the status check command (see the output of dsub)
+
+_____________
 SHOW SLIDES
 _____________
 
@@ -100,7 +105,7 @@ _____________
 
 Your submit_list.tsv should be in the following tab-delimited format
 ```
-    cat submit_list_two.tsv
+cat submit_list_two.tsv
 ```
 ```
 --env ERR	--output ASM
@@ -126,21 +131,21 @@ gs://asm-ngs-feldgard/project1/step1/fastq/ERR3653785_1.fastq	gs://asm-ngs-feldg
 Once the assemblies are done we're ready to move on.
 
 ```bash
-    # copy the assemblies from the bucket onto your local disk.
-    mkdir asm
-    gsutil -m cp gs://asm-ngs-$USER/project1/step2/asm/* asm/
+# copy the assemblies from the bucket onto your local disk.
+mkdir asm
+gsutil -m cp gs://asm-ngs-$USER/project1/step2/asm/* asm/
 ```
 
 #### You should now be able to see the FASTA assemblies you just created. 
 ```bash
-    ls -l asm/*
+ls -l asm/*
 ```
 
 #### Step 2g: In the interests of time we have pre-computed the rest of the assemblies. 
 
 ```bash
-    # copy pre-computed assemblies
-    gsutil -m cp gs://asm-ngs/project1/step2/asm/* asm
+# copy pre-computed assemblies
+gsutil -m cp gs://asm-ngs/project1/step2/asm/* asm
 ```
 
 
@@ -156,15 +161,15 @@ cd ~/project1/step3
 
 #### Step 3b: Create the submit_list.tsv file
 ```bash
-        echo $'--input ASM\t--output AMR' > submit_list.tsv
-        for asm in `gsutil ls gs://asm-ngs/project1/step2/asm`
-        do
-            acc=`basename $asm .asm.fa`
-            echo $asm$'\t'"gs://asm-ngs-$USER/project1/step3/amrfinder/$acc.amrfinder"
-        done >> submit_list.tsv
+echo $'--input ASM\t--output AMR' > submit_list.tsv
+for asm in `gsutil ls gs://asm-ngs/project1/step2/asm`
+do
+    acc=`basename $asm .asm.fa`
+    echo $asm$'\t'"gs://asm-ngs-$USER/project1/step3/amrfinder/$acc.amrfinder"
+done >> submit_list.tsv
 
-        # just run two in parallel
-        head -3 submit_list.tsv > submit_list_two.tsv
+# just run two jobs in parallel
+head -3 submit_list.tsv > submit_list_two.tsv
 ```
 
 #### Step 3c: Create the dsub command
@@ -188,15 +193,18 @@ END
 
 #### Step 3d: Run dsub
 ```bash
-        time bash -x run_amrfinder 2>&1 | tee run_amrfinder.out
+time bash -x run_amrfinder 2>&1 | tee run_amrfinder.out
 ```
-______________
+________________
 SHOW SLIDES
 ________________
 
 #### Step 3e: Copy amrfinder files from bucket to local disk
+
+We've run the rest of the assemblies through AMRFinderPlus, so we'll just copy in the output files.
+
 ```bash
-    gsutil -m cp -r gs://asm-ngs-$USER/project1/step3/amrfinder .
+gsutil -m cp -r gs://asm-ngs-$USER/project1/step3/amrfinder .
 ```
 
 ##### You should now see the amrfinder results in ~/project1/step3/amrfinder
@@ -206,7 +214,7 @@ ls -l ~/project1/step3/amrfinder
 
 #### Step 3f: Copy pre-computed results for the rest of the samples
 ```bash
-    gsutil -m cp -r gs://asm-ngs/project1/step3/amrfinder .
+gsutil -m cp -r gs://asm-ngs/project1/step3/amrfinder .
 ```
 ### Step 4: Get resistance phenotypes from paper
 
@@ -218,14 +226,14 @@ We have written a short script to go from the "A. baumannii" tab of [Supplementa
 mkdir ~/project1/step4
 cd ~/project1/step4
     
-    # get data
-    wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet-phenotypes.tab
+# get data
+wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet-phenotypes.tab
 
-    # get conversion script
-    wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet2tidy.pl
+# get conversion script
+wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet2tidy.pl
 
-    # run conversion
-    perl spreadsheet2tidy.pl > spreadsheet-phenotypes.tidy.tab
+# run conversion
+perl spreadsheet2tidy.pl > spreadsheet-phenotypes.tidy.tab
 ```
 
 ### Step 5: AMR genotype to Phenotype prediction
@@ -241,25 +249,25 @@ Note: This small prediction script was created just for this exercise and should
 mkdir ~/project1/step5
 cd ~/project1/step5
 
-    # link in data from other steps
-    ln -s ../step4/spreadsheet-phenotypes.tidy.tab .
-    ln -s ../step3/amrfinder .
-    ln -s ../step1/singapore_samples_srafull.txt .
+# link in data from other steps
+ln -s ../step4/spreadsheet-phenotypes.tidy.tab .
+ln -s ../step3/amrfinder .
+ln -s ../step1/singapore_samples_srafull.txt .
 
-    # get script to convert AMRFinderPlus results to phenotype predictions for comparison
-    wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/acinetobacter_amrfinder2phenotype.pl
-    wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/subclass2phenotype.tab
-    chmod 755 acinetobacter_amrfinder2phenotype.pl
+# get script to convert AMRFinderPlus results to phenotype predictions for comparison
+wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/acinetobacter_amrfinder2phenotype.pl
+wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/subclass2phenotype.tab
+chmod 755 acinetobacter_amrfinder2phenotype.pl
 ```
 
 #### Step 5b: Convert AMRFinderPlus output files to phenotypic predictions
 
 ```bash
-    for file in amrfinder/*.amrfinder
-    do
-        base=`basename $file .amrfinder`
-        ./acinetobacter_amrfinder2phenotype.pl $base $file
-    done > predicted-phenotypes.tab
+for file in amrfinder/*.amrfinder
+do
+    base=`basename $file .amrfinder`
+    ./acinetobacter_amrfinder2phenotype.pl $base $file
+done > predicted-phenotypes.tab
 ```
 
 ### Step 6: Identify discrepancies between predicted and measured phenotype
@@ -275,13 +283,13 @@ The paper uses identifiers instead of accessions for the phenotypes, so we need 
 
 ```bash
     
-    # link in files from previous steps
-    ln -s ../step5/predicted-phenotypes.tab . 
-    ln -s ../step4/spreadsheet-phenotypes.tidy.tab .
-    ln -s ../step1/singapore_samples_srafull.txt .
+# link in files from previous steps
+ln -s ../step5/predicted-phenotypes.tab . 
+ln -s ../step4/spreadsheet-phenotypes.tidy.tab .
+ln -s ../step1/singapore_samples_srafull.txt .
     
-    # Merge tables using 'q' (https://github.com/harelba/q/)
-        cat > merge_query.sql <<END
+# Merge tables using 'q' (https://github.com/harelba/q/)
+cat > merge_query.sql <<END
 select trans.c1 samplename, trans.c3 accession, pheno.c2 drug, pheno.c3 phenotype,
        pred.c3 predicted, pred.c4 reason
   from spreadsheet-phenotypes.tidy.tab pheno
@@ -296,12 +304,12 @@ END
 
 #### Step 6c: Find disagreements
 ```bash
-    # find disagreements
-    awk '$4 != $5 && !($4 == "I" && $5 == "R") { print }' all_phenotypes_predictions.tab > disagreements.tab
+# find disagreements
+awk '$4 != $5 && !($4 == "I" && $5 == "R") { print }' all_phenotypes_predictions.tab > disagreements.tab
 ```
 
 ### Discuss findings
 
-_________
+___________
 SHOW SLIDES
 ___________
