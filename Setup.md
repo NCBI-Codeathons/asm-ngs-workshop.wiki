@@ -13,23 +13,41 @@ Log in using the email address and credentials you should have been emailed.
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/projectlogin.png)
 
 ### Create a VM based on the asm-ngs-workshop image.
+
+Go to Compute Engine->Virtual Machines -> VM Instances
 _________________________________________________________
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm1.png)
 
 _________________________________________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm2.png)
+Use the name "asm-ngs-$USER" with $USER replaced with your name
 
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm10.png)
 _________________________________________________________
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm3.png)
+Set Region to "us-cental1 (Iowa)" and Zone to "us-cental1a"
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm11.png)
 _________________________________________________________
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm4.png)
-_________________________________________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm5.png)
+In Machine Configuration, set to "e2-standard-8"
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm12.png)
 _________________________________________________________
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm6.png)
+Change the standard Boot Disk by clicking on the Change button
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm13.png)
+_________________________________________________________
+
+Go to Snapshots and choose the "asm-ngs-workshop" image and then hit the select button at the bottom.
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm14.png)
+_________________________________________________________
+
+Set allow full Access to all Cloud APIs and allow HTTPs traffic and then hit the Create button at the bottom
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm15.png)
+
 _________________________________________________________
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm7.png)
