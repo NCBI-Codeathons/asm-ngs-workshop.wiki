@@ -35,6 +35,13 @@ bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
 
 These are metagenomics datasets, and therefore not appropriate to be assembled using SKESA. Instead we will use a new tool called readfinder to extract reads based on particular references and run another new tool, the reference guided assembler SAUTE, to assemble them using the plasmid references as baits.
 
+
+
+```bash
+mkdir ~/project3/step3
+cd ~/project3/step3
+```
+
 #### Step 3a: Get target plasmid sequences
 
 In order to obtain some interesting references, we will use some plasmid sequences generated during this study. We have done this for you, but see [[Project 3: Step 3a: Get plasmid sequences]] for how we did it
@@ -52,22 +59,20 @@ First index the reference plasmids
 readfinder -A mkdb -i plasmid_references.fasta -o plasmids.ref
 ```
 
-Now iterate over the 5 metagenomic readsets and generate a file of extracted reads
+Now iterate over the 5 metagenomic readsets and generate a file of extracted reads to speed up the assembly
 
 ```bash
 cat > sra.acc <<END
 ERR3209766
 ERR3209768
 ERR3209849
-ERR3209854
-ERR3209966
 END
 
 for acc in `cat sra.acc`
 do 
-    echo $i 
+    echo $acc 
     prefetch $acc  # speeds up access
-    readfinder -A search -d plasmids.ref -F sra -i $acc -o $i.plasmids.readfinder 
+    readfinder -A search -d plasmids.ref -F sra -i $acc -o $acc.plasmids.readfinder 
 done
 ```
 
@@ -75,5 +80,21 @@ done
 
 SAUTE is a guided assembler developed by the same developer as SKESA that assembles reads that align to a reference, and can extend out from there using similar techniques to SKESA. It has not been publicly release yet, but it should be shortly.
 
+```bash
 
+for acc in `cat sra.acc`
+do 
+    for plasmid in `cat plasmid.list`
+    do
+        saute --targets ./plasmids/$plasmid.fna --reads $acc.plasmids.readfinder --gfa $acc.$plasmid.gfa \
+            --all_variants $acc.plasmids.all.fa --extend_ends  --max_variants 1 \
+            --target_coverage 0.1 
+    done
+done
+```
 
+#### Step 3d: Check which readsets produced guided assemblies for each plasmid
+
+```bash
+
+```
