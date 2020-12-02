@@ -13,47 +13,55 @@ Log in using the email address and credentials you should have been emailed.
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/projectlogin.png)
 
 ### Create a VM based on the asm-ngs-workshop image.
+
+Go to Compute Engine->Virtual Machines -> VM Instances
 _________________________________________________________
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm1.png)
 
 _________________________________________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm2.png)
+Use the name "asm-ngs-$USER" with $USER replaced with your name
 
-_________________________________________________________
-
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm3.png)
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm10.png)
 _________________________________________________________
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm4.png)
-_________________________________________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm5.png)
+Set Region to "us-cental1 (Iowa)" and Zone to "us-cental1a"
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm11.png)
 _________________________________________________________
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm6.png)
+In Machine Configuration, set to "e2-standard-8"
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm12.png)
 _________________________________________________________
+
+Change the standard Boot Disk by clicking on the Change button
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm13.png)
+_________________________________________________________
+
+Go to Snapshots and choose the "asm-ngs-workshop" image and then hit the select button at the bottom.
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm14.png)
+_________________________________________________________
+
+Set allow full Access to all Cloud APIs and allow HTTPs traffic and then hit the Create button at the bottom
+
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm15.png)
+
+_________________________________________________________
+### Log into your new VM
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm7.png)
 _________________________________________________________
-
-
-
-
-1. Name your VM: asm-ngs-<username> 
-    Use the user name from the email address you provided us to setup for the workshop
-2. Change the Boot Disk 
-    1. Click *Change*
-    2. Click *Snapshots*
-    3. Click *Snapshot* and scroll down and select the snapshot called *asm-ngs-workshop*
-    4. Click the blue *Select* button at the bottom of the window
-3. Leave the rest of the options at their default values and click the blue *Create* button at the bottom of the window.
-
-
-### Log into your new VM
-
 It will take a few minutes to create the new VM. Once it is running click the *SSH* button to the right of the VM list.
 _________________________________________________________
+
+It may take a few moments to make the connection, transfer SSH keys, etc.
+
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm8.png)
 _________________________________________________________
+
+If you successfully login you should be in the terminal and able to type commands in
 
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm9.png)
 _________________________________________________________
@@ -83,10 +91,6 @@ G for GCP configuration
 r for report instance identity
 s for save
 x for exit
-
-### Log into your VM and authorize
-
-You will need to log into your newly created VM by clicking the 'SSH' link.
 
 ### Authorize your VM to use google utilities
 
