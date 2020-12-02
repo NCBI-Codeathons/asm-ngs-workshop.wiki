@@ -93,8 +93,24 @@ do
 done
 ```
 
-#### Step 3d: Check which readsets produced guided assemblies for each plasmid
+#### Step 4: Check which readsets produced guided assemblies for each plasmid
 
 ```bash
 
+
 ```
+
+#### Step 5: Check how well the assemblies cover plasmid p_1687
+
+```bash
+mkdir ~/project3/step5
+cd ~/project3/step5
+
+    # link in the plasmids directory
+    ln -s ../step3/plasmids .
+
+    # link in the assemblies from p_1687
+    ln -s ../step3/#########
+
+    makeblastdb -in plasmids/p_1687.fna -dbtype nucl
+    blastn -query
