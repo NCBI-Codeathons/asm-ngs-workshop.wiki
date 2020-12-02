@@ -1,4 +1,16 @@
-## Analysis of data from [Cartography of opportunistic pathogens and antibiotic resistance genes in a tertiary hospital environment](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
+## Comparison of genotype to phenoptye for _Acinetobacter_ from [Cartography of opportunistic pathogens and antibiotic resistance genes in a tertiary hospital environment](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
+
+### Format of these exercises
+
+Everything in a "code block" should be copied and pasted to the terminal window unless it's preceeded by **EXPECTED OUTPUT:**
+```bash
+# For example, you should copy and paste all of this into your terminal window
+echo "Hi $USERID"
+```
+**EXPECTED OUTPUT:**
+```
+Hi <your user ID>
+```
 
 ### Step 1: Get the data
 
