@@ -189,19 +189,56 @@ p_1687:2:1:6080657   p_1687   99.513   821     2         2        21709   22529 
 
 Two of the assemblies almost completely tile p_1687 (suggesting the same plasmid was present in both environments), but not in the third metagenome.
 
+Look back at the metadata for the two metagenome samples.
+
+Note that they come from different floors and isolation wards, but from a similar environment, a bed rail, suggesting spread of a potential ARGS via same plasmid backbone in different parts of the hospital
+
+### Step 5: Look at AMR gene content of the reference plasmid and the assemblies using AMRFinderPlus
+
+#### Step 5a: Make working directory and link in files
+
+```bash
+mkdir -p ~/project3/step5
+cd ~/project3/step5
+    ln -s ../step4/*.all.fa .
+    ln -s ../step4/plasmids .
+```
+
+#### Step 5b: Run AMRFinderPlus on the plasmids and assemblies
+
+```bash
+amrfinder -n ERR3209766.p_1687.all.fa --plus > ERR3209766.p_1687.all.amrfinder
+amrfinder -n ERR3209768.p_1687.all.fa --plus > ERR3209768.p_1687.all.amrfinder
+amrfinder -n plasmids/p_1687.fna --plus > p_1687.amrfinder
+```
+
+#### Step 5c: Look at AMRFinderPlus reports
+
+```bash
+d2l p_1687.amrfinder
+```
+
+```bash
+d2l ERR3209766.p_1687.all.amrfinder
+```
+
+For a quick gene list view: 
+```bash
+cut -f 6 ERR3209766.p_1687.all.amrfinder > ERR3209766.p_1687.all.amrfinder.genelist
+cut -f 6 ERR3209768.p_1687.all.amrfinder > ERR3209768.p_1687.all.amrfinder.genelist
+cut -f 6 p_1687.amrfinder > p_1687.amrfinder.genelist
 
 
-14. Examine the metadata for the two metagenome samples
+diff ERR3209766.p_1687.all.amrfinder.genelist ERR3209768.p_1687.all.amrfinder.genelist
+```
 
-15. Note that they come from different floors and isolation wards, but from a similar environment, a bed rail, suggesting spread of a potential ARGS via same plasmid backbone in different parts of the hospital
+So the ERR3209766 p_1687 assembly has almost the same content as the ERR3209768 p_1687 assembly. Missing genes could be due to assembly differences (assembling from metagenomes is hard) or differences in content.
 
-16. The p_83 plasmid is similar
+### Discussion
 
-17. None of the other metagenomics samples generated assemblies using the individual plasmids
+The p_83 plasmid is similar
 
-18. The third plasmid did not generate any assemblies against any of the metagenomes
+None of the other metagenomics samples generated assemblies using the individual plasmids
 
-#### grep p_1687 ./hospital_microbiome/tables/antibiotics_gene_linkage.plasmid.tsv
-
-Try doing the same for the other sample
+The third plasmid did not generate any assemblies against any of the metagenomes
 
