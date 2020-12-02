@@ -80,6 +80,8 @@ Now you need to configure the sra-toolkit.
 vdb-config -i
 ```
 _________________________________________________________
+
+Make sure the Enable remote access is configured (should have an X in the parentheses)
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb1.png)
 _________________________________________________________
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb2.png)
