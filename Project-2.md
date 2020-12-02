@@ -121,26 +121,32 @@ The next nearest neighbor is hundreds of SNPs away.
 #### Step 4e: Lets check on the sizes of the assemblies
 
 ```bash
-    ln -s ../step2/s6 .
+ln -s ../step2/s6 .
 
-    # Calculate the lengths of the assemblies
-    for asm in s6/*
-    do
-        echo -n $asm$'\t'
-        fgrep -v '>'  $asm | perl -pe 's/\s*//' | wc -c
-    done | sort -k 2,2n > s6.sizes
+# Calculate the lengths of the assemblies
+for asm in s6/*.fa
+do
+    echo -n $asm$'\t'
+    fgrep -v '>'  $asm | perl -pe 'tr/\n//d' | wc -c
+done | sort -k 2,2n > s6.sizes
 
-    less s6.sizes
+less s6.sizes
 ```
 #### Step 4f: Alternative, use samtools faidx
 
 ```bash
-    ln -s ../step2/s6 .
+ln -s ../step2/s6 .
 
-for asm in s6/* ; do samtools faidx $asm ; done
+for asm in s6/*.fa
+do 
+    samtools faidx $asm 
+done
 
-for asm in `ls s6/*fai` ; do echo $asm && awk '{ SUM += $2} END { print SUM}' $asm  ; done >>s6.other.sizes
-    less s6.other.sizes
+for asm in `ls s6/*fai` 
+do 
+    echo $asm 
+    awk '{ SUM += $2} END { print SUM}' $asm  
+done > s6.other.sizes
 ```
 
 If we look at g_4719 the size of the assembly is 2.9 Mb instead of ~4 Mb like the others, so there is likely an issue with that assembly that could explain the low SNP count.
