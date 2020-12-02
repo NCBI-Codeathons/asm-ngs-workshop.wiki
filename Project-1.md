@@ -157,7 +157,7 @@ ls -l asm/*
 
 ```bash
 # copy pre-computed assemblies
-gsutil -m cp gs://asm-ngs/project1/step2/asm/* asm
+gsutil -m cp -r gs://asm-ngs/project1/step2/asm ./
 ```
 
 
@@ -205,7 +205,7 @@ END
 
 #### Step 3d: Run dsub
 ```bash
-time bash -x run_amrfinder 2>&1 | tee run_amrfinder.out
+time bash -x run_amrfinder 
 ```
 ________________
 SHOW SLIDES
