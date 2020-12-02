@@ -193,7 +193,7 @@ END
 
 #### Step 3d: Run dsub
 ```bash
-time bash -x run_amrfinder 2>&1 | tee run_amrfinder.out
+time bash -x run_amrfinder 
 ```
 ________________
 SHOW SLIDES
