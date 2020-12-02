@@ -145,7 +145,7 @@ ls -l asm/*
 
 ```bash
 # copy pre-computed assemblies
-gsutil -m cp gs://asm-ngs/project1/step2/asm/* asm
+gsutil -m cp -r gs://asm-ngs/project1/step2/asm ./
 ```
 
 
