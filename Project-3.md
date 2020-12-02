@@ -224,21 +224,33 @@ d2l ERR3209766.p_1687.all.amrfinder
 
 For a quick gene list view: 
 ```bash
-cut -f 6 ERR3209766.p_1687.all.amrfinder > ERR3209766.p_1687.all.amrfinder.genelist
-cut -f 6 ERR3209768.p_1687.all.amrfinder > ERR3209768.p_1687.all.amrfinder.genelist
+cut -f 6 ERR3209766.p_1687.all.amrfinder  > ERR3209766.p_1687.all.amrfinder.genelist
+cut -f 6 ERR3209768.p_1687.all.amrfinder  > ERR3209768.p_1687.all.amrfinder.genelist
 cut -f 6 p_1687.amrfinder > p_1687.amrfinder.genelist
-
 
 diff ERR3209766.p_1687.all.amrfinder.genelist ERR3209768.p_1687.all.amrfinder.genelist
 ```
 
-So the ERR3209766 p_1687 assembly has almost the same content as the ERR3209768 p_1687 assembly. Missing genes could be due to assembly differences (assembling from metagenomes is hard) or differences in content.
+```
+diff ERR3209766.p_1687.all.amrfinder.genelist ERR3209768.p_1687.all.amrfinder.genelist
+2,4d1
+< blaDHA-1
+< qacE
+< sul1
+```
 
 ### Discussion
+
+So the ERR3209766.p_1687 assembly has almost the same content as the
+ERR3209768.p_1687 assembly. Missing genes could be due to assembly differences
+(assembling from metagenomes is hard) or differences in content. If you look
+more closely you'll see that the three missing genes are at the end of
+a contig, making the hypothesis that the loss is an assembly artifact more
+plausable.
+
 
 The p_83 plasmid is similar
 
 None of the other metagenomics samples generated assemblies using the individual plasmids
 
 The third plasmid did not generate any assemblies against any of the metagenomes
-
