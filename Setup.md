@@ -110,7 +110,7 @@ _______________________
 ### Make sure your environment is up to date for the workshop
 
 ```bash
-cp -r /etc/skel/* ~/
+cp -r /etc/skel/.??* /etc/skel/* ~/
 source ~/.bashrc
 ```
 
