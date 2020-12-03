@@ -78,7 +78,7 @@ These are metagenomics datasets, and therefore not appropriate to be assembled u
 
 
 ```bash
-mkdir ~/project3/step3
+mkdir -p ~/project3/step3
 cd ~/project3/step3
 ```
 
