@@ -2,7 +2,7 @@ Project 3: Metagenomes and Plasmids
 
 ### Step 1: Examine Resistome Data from Supplimentary Data 2
 
-[Supplementary File 2](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/supplementary_file_2.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples.
+[Supplementary File 2](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/supplementary_file_2.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples. We will look at this in detail in a few minutes.
 
 ### Step 2: Investigate SRA STAT tool taxonomic content for some of the runs
 
