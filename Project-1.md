@@ -2,7 +2,7 @@
 
 ## Format of these exercises
 
-Everything in a "code block" should be copied and pasted to the terminal window unless it's preceeded by **EXPECTED OUTPUT:**
+Everything in a "code block" should be copied and pasted to the terminal window unless it's preceeded by ***EXPECTED OUTPUT:***
 ```bash
 # For example, you should copy and paste all of this into your terminal window
 echo "Hi $USER"
@@ -76,9 +76,8 @@ was used to assemble all 105 genomes from the paper.
 #### Step 2a: Create a working directory
 
 ```bash
-cd ~/project1
-mkdir step2
-cd step2
+mkdir -p ~/project1/step2
+cd ~/project1/step2
 ```
 
 #### Step 2b: Link in the sample accession file from the previous step
@@ -100,11 +99,17 @@ bash create_submit_list.sh > submit_list.tsv
 head -3 submit_list.tsv > submit_list_two.tsv 
 cat submit_list_two.tsv
 ```
+***EXPECTED OUTPUT:***
+```
+--env ERR	--output ASM
+ERR3653785	gs://asm-ngs-aprasad/project1/step2/asm/ERR3653785.asm.fa
+ERR3653784	gs://asm-ngs-aprasad/project1/step2/asm/ERR3653784.asm.fa
+```
 
 #### Step 2d: Create the dsub command to perform the assembly
 ```bash
     # The assembly command. I like to create a script for easier editing and record-keeping, but you could type this on the commandline
-        cat > assemble <<'END'
+cat > assemble <<'END'
 dsub \
   --provider google-cls-v2 \
   --project asm-ngs-workshop \
