@@ -36,5 +36,5 @@ END
 Execute ElasticBLAST
 
 ```
-./elastic-blast submit --cfg blast.cfg --loglevel DEBUG
+elastic-blast submit --cfg blast.cfg --loglevel DEBUG
 ```
