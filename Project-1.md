@@ -23,7 +23,7 @@ mkdir -p ~/project1/step1
 cd ~/project1/step1
     gsutil cp gs://asm-ngs/project1/step1/singapore_samples_srafull.txt ~/project1/step1
 ```
-
+![Step 1a example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step1a.png)
 #### Step 1b: Download the sequences
 
 In the interests of time we will only download two of them, but just remove the `| head -2` portion of the command below to download the full set of 105 FASTQ files listed in `singapore_samples_srafull.txt`
