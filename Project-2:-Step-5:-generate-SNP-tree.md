@@ -38,6 +38,12 @@ the s6 isolate _g_186_ to avoid the Kuwaiti isolates more than 1,000 SNPs away.
 grep -P '^g_186\t' s6.kuwaiti.snpcounts | sort -k3nr | awk '$3 > 1000 { print $2 }' > outliers.list
 ```
 
+Add the too-small assembly we identified before in [step 4d](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Project-2#step-4d-look-at-the-distances-of-the-rest-of-the-isolates-to-see-what-we-can-conclude) to the outliers list.
+
+```bash
+echo 'g_4719' >> outliers.list
+```
+
 #### Step 2c: Remove outliers from assembly directory
 
 ```bash
@@ -56,11 +62,15 @@ parsnp -p 8 -d asm -r asm/g_186.fa -x -c -P 30000000
 ### Step 4: Generate SNP list and VCF file from Parsnp output
 
 ```bash
-harvesttools -i parsnp.ggr -S output.snps 
-harvesttools -i parsnp.ggr -V output.vcf
+dir=`ls -dtr P_2* | tail -1`
+harvesttools -i $dir/parsnp.ggr -S output.snps 
+harvesttools -i $dir/parsnp.ggr -V output.vcf
+cp $dir/parsnp.tree .
 ```
 
-### Step 5: Run a maximum compatiblity tree
+### Step 5: (optional) Run a maximum compatiblity tree
+
+This uses our compat tree inference program, available at https://ftp.ncbi.nih.gov/pub/jcherry/compat/.
 
 ```bash
 compat output.snps output.compat.tre
