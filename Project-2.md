@@ -53,7 +53,7 @@ You can upload to your bucket using the web interface (see https://console.cloud
 #### Step 3b: Copy from your bucket (or copy from ours)
 
 ```bash
-gsutil cp gs://asm-ngs/project2/step3/genome_assemblies_genome_fasta.tar .
+gsutil cp gs://asm-ngs/project2/step3/genome_assemblies_genome_fasta.tar ~/project2/step3/
 ```
 
 #### Step 3c: Unpack the Kuwaiti assemblies
@@ -70,6 +70,11 @@ mv $asmdir asm_kuwait
 gzip -d asm_kuwait/*.fna.gz
 ```
 
+Check to make sure the assemblies are all there:
+```bash
+ls asm_kuwait
+```
+
 #### Step 3d: Get a list of the Kuwaiti assemblies
 
 ```bash
@@ -78,6 +83,11 @@ for asm in asm_kuwait/*.fna
 do
     basename $asm _genomic.fna
 done > kuwaiti.genome.ids 
+```
+Check the list looks right
+```bash
+wc -l kuwaiti.genome.ids
+head kuwaiti.genome.ids
 ```
 
 ### Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
@@ -95,7 +105,7 @@ cd ~/project2/step4
 To calculate them (it'll take a little while, so we'll skip it for this workshop) see [[Project 2: Step 4: Compare Assemblies]]
 
 ```bash
-gsutil cp gs://asm-ngs/project2/step4/s6.kuwaiti.snpcounts .
+gsutil cp gs://asm-ngs/project2/step4/s6.kuwaiti.snpcounts ~/project2/step4/
 ```
 
 #### Step 4c: Look at the distances to see what we can conclude
@@ -130,7 +140,7 @@ do
     fgrep -v '>'  $asm | perl -pe 'tr/\n//d' | wc -c
 done | sort -k 2,2n > s6.sizes
 
-less s6.sizes
+cat s6.sizes
 ```
 #### Step 4f: Alternative, use samtools faidx
 
@@ -147,6 +157,8 @@ do
     echo $asm 
     awk '{ SUM += $2} END { print SUM}' $asm  
 done > s6.other.sizes
+
+cat s6.other.sizes
 ```
 
 If we look at g_4719 the size of the assembly is 2.9 Mb instead of ~4 Mb like the others, so there is likely an issue with that assembly that could explain the low SNP count.
@@ -156,8 +168,9 @@ If we look at g_4719 the size of the assembly is 2.9 Mb instead of ~4 Mb like th
 Lets look at the rest
 
 ```bash
-sort -k 3,3n s6.kuwaiti.snpcounts | grep -v g_4719| d2l
+sort -k 3,3n s6.kuwaiti.snpcounts | grep -v g_4719 | less
 ```
+
 SNP counts for the remaining s6 isolates are in the hundreds to thousands. 
 
 ### Step 5. Generate phylogenetic tree.
