@@ -34,7 +34,23 @@ bq show --format=prettyjson nih-sra-datastore:sra_tax_analysis_tool.tax_analysis
 
 ```bash
 curl -O https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project3/check_stat.sql
+```
+
+Take a look at the query
+
+```bash
+cat check_stat.sql
+```
+
+#### Step 2d: Run the query against that datastore
+```bash
 bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
+```
+
+#### Step 2e: Look at the results
+
+```bash
+less -S check_stat.out
 ```
 
 ### Step 3: Assemble plasmids
