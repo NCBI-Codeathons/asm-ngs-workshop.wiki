@@ -29,6 +29,7 @@ db = nr
 queries = gs://asm-ngs-$USER/all.plasmids.fna
 results-bucket = gs://asm-ngs-$USER
 options = -word_size 256 -evalue 0.01 -outfmt 6
+END
 ```
 
 ### Step 3
