@@ -68,8 +68,8 @@ cd ~/project3/step3
 In order to obtain some interesting references, we will use some plasmid sequences generated during this study. We have done this for you, but see [[Project 3: Step 3a: Get plasmid sequences]] for how we did it
 
 ```bash
-gsutil cp gs://asm-ngs/project3/step3/plasmid_references.fasta .
-gsutil -m cp -r gs://asm-ngs/project3/step3/plasmids .
+gsutil cp gs://asm-ngs/project3/step3/plasmid_references.fasta ~/project3/step3
+gsutil -m cp -r gs://asm-ngs/project3/step3/plasmids ~/project3/step3
 ```
 
 #### Step 3b: Extract reads likely aligning to the plasmids using ReadFinder
@@ -105,20 +105,23 @@ Go to slides
 ____________
 
 
-#### Step 3c: Assemble the reads with SAUTE
 
-SAUTE is a guided assembler developed by the same developer as SKESA that assembles reads that align to a reference, and can extend out from there using similar techniques to SKESA. It has not been publicly release yet, but it should be shortly.
+#### Step 3c: Get a list of plasmids
 
 ```bash
 # first get a list of reference plasmids from the reference plasmid FASTA file
 fgrep '>' plasmid_references.fasta | tr -d '>' > plasmid.list
+cat plasmid.list
 ```
 
-#### Try a guided assembly for for each of the reference plasmids on each of the SRA accessions
+#### Step 3d: Assemble the reads with SAUTE
 
-Note that the reads were already prefetched by the process above. 
+SAUTE is a guided assembler developed by the same developer as SKESA that assembles reads that align to a reference, and can extend out from there using similar techniques to SKESA. It has not been publicly release yet, but it should be shortly.
+
+Run a guided assembly for for each of the reference plasmids on each of the SRA accessions. Note that the reads were already prefetched by the process above. 
 
 ```bash
+date
 for acc in `cat sra.acc`
 do 
     for plasmid in `cat plasmid.list`
@@ -127,11 +130,14 @@ do
             --all_variants $acc.$plasmid.all.fa --extend_ends  --max_variants 1 \
             --target_coverage 0.1 
     done
+    date
 done
 
 ```
+You should start seeing something like the following, saute prints a lot of output as it works, so things should go scrolling by at a reasonable clip.
 
-#### Step 3d: Check which readsets produced guided assemblies for each plasmid
+
+#### Step 3e: Check which readsets produced guided assemblies for each plasmid
 
 ```bash
 ls -l *.all.fa
@@ -189,6 +195,7 @@ p_1687:1:1:6373207  p_1687   99.391   821     2         3        169244  170064 
 ```bash
 (echo "$H"; sort -nrk4 ERR3209768.p_1687.bls) | d2f | head
 ```
+You should see something like: 
 ```
 qaccver              saccver  pident   length  mismatch  gapopen  qstart  qend    sstart  send    evalue     bitscore   qlen    slen
 p_1687:1:1:15266414  p_1687   98.798   126859  558       781      82      126924  480     126387  0.0        2.249e+05  161444  195980
@@ -202,7 +209,7 @@ p_1687:2:1:6080657   p_1687   97.228   902     25        0        20400   21301 
 p_1687:2:1:6080657   p_1687   99.513   821     2         2        21709   22529   186392  187210  0.0        1493       22739   195980
 ```
 
-Two of the assemblies almost completely tile p_1687 (suggesting the same plasmid was present in both environments), but not in the third metagenome.
+Two of the assemblies almost completely tile p_1687 (suggesting the same plasmid was present in both environments), but not in the third metagenome since we didn't get an assembly there.
 
 Look back at the metadata for the two metagenome samples.
 
@@ -246,13 +253,7 @@ cut -f 6 p_1687.amrfinder > p_1687.amrfinder.genelist
 diff ERR3209766.p_1687.all.amrfinder.genelist ERR3209768.p_1687.all.amrfinder.genelist
 ```
 
-```
-diff ERR3209766.p_1687.all.amrfinder.genelist ERR3209768.p_1687.all.amrfinder.genelist
-2,4d1
-< blaDHA-1
-< qacE
-< sul1
-```
+
 
 ### Discussion
 
