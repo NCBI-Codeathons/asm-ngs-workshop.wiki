@@ -113,7 +113,7 @@ gsutil cp gs://asm-ngs/project2/step4/s6.kuwaiti.snpcounts ~/project2/step4/
 First lets check out what the SNP distances look like.
 
 ```bash
-sort -k3,3n s6.kuwaiti.snpcounts | head
+sort -k3,3n s6.kuwaiti.snpcounts | less
 ```
 
 Hmmm... One isolate in s6 (g_4719) looks close to lots of the Kuwaiti isolates...
@@ -147,15 +147,11 @@ cat s6.sizes
 ```bash
 ln -s ../step2/s6 .
 
-for asm in s6/*.fa
+for asm in `ls s6/*.fa` 
 do 
     samtools faidx $asm 
-done
-
-for asm in `ls s6/*fai` 
-do 
-    echo $asm 
-    awk '{ SUM += $2} END { print SUM}' $asm  
+    echo -n $asm$'\t' 
+    awk '{ SUM += $2} END { print SUM}' $asm.fai
 done > s6.other.sizes
 
 cat s6.other.sizes
