@@ -6,11 +6,11 @@ Introduction to NCBI Pathogen Detection and Google Cloud Based Resources for Pat
 # Workshop organization
 
 - Slides
-[Part1 - Cloud Basics](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part1_Cloud_Basics.pptx)
-[Part2 - NCBI in the Cloud](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part2_NCBI_Cloud.pptx)
-[Part3 - Other Tools](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part3_Other_Tools.pptx)
-[Part4 - Pathogen Detection](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part4_Pathogen_Detection.pptx)
-[Part5 - Background to Analysis](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part5_Background_Analysis.pptx)
+* [Part1 - Cloud Basics](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part1_Cloud_Basics.pptx)
+* [Part2 - NCBI in the Cloud](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part2_NCBI_Cloud.pptx)
+* [Part3 - Other Tools](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part3_Other_Tools.pptx)
+* [Part4 - Pathogen Detection](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part4_Pathogen_Detection.pptx)
+* [Part5 - Background to Analysis](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part5_Background_Analysis.pptx)
 
 - [[Setup]] -- Getting started with GCP, creating your VM and bucket
 All three parts of the analysis during the workshop are from this paper: [Chng, Li, and Bertrand et al., 2020](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/) - [Archived PDF](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/s41591-020-0894-4.pdf)
