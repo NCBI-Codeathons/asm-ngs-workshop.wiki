@@ -80,8 +80,8 @@ do
     echo $acc 
     prefetch $acc  # speeds up access
     readfinder -A search -d plasmids.ref --prescreen --keep-db-loaded -t 8 -F sra -i $acc -o $acc.plasmids.readfinder
+    date
 done
-date
 ```
 
 ____________

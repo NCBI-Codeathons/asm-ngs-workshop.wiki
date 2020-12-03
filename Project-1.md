@@ -37,6 +37,27 @@ do
     fasterq-dump $acc -O fastq
 done
 ```
+*EXPECTED OUTPUT:*
+```
+
+2020-12-03T02:47:43 prefetch.2.10.8: 1) Downloading 'ERR3653785'...
+2020-12-03T02:47:43 prefetch.2.10.8:  Downloading via HTTPS...
+2020-12-03T02:47:48 prefetch.2.10.8:  HTTPS download succeed
+2020-12-03T02:47:49 prefetch.2.10.8:  'ERR3653785' is valid
+2020-12-03T02:47:49 prefetch.2.10.8: 1) 'ERR3653785' was downloaded successfully
+spots read      : 5,212,051
+reads read      : 10,424,102
+reads written   : 10,424,102
+
+2020-12-03T02:48:00 prefetch.2.10.8: 1) Downloading 'ERR3653784'...
+2020-12-03T02:48:00 prefetch.2.10.8:  Downloading via HTTPS...
+2020-12-03T02:48:07 prefetch.2.10.8:  HTTPS download succeed
+2020-12-03T02:48:08 prefetch.2.10.8:  'ERR3653784' is valid
+2020-12-03T02:48:08 prefetch.2.10.8: 1) 'ERR3653784' was downloaded successfully
+spots read      : 4,961,449
+reads read      : 9,922,898
+reads written   : 9,922,898
+```
 
 Notice that the `prefetch` created a directory for each accession with a special SRA formatted file in it. `fasterq-dump` then extracts the sequences in fastq format from that file. 
 
