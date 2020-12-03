@@ -266,18 +266,30 @@ We have written a short script to go from the "A. baumannii" tab of [Supplementa
 
 ### Step 4a: Create dirs, and copy data and files and run conversion
 
+#### Step 4a: Create working directory
 ```bash
 mkdir ~/project1/step4
 cd ~/project1/step4
-    
+```
+
+#### Step 4b: Get spreadsheet data
+```bash
 # get data
 wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet-phenotypes.tab
+```
 
+#### Step 4c: Convert data to "tidy" format
+```bash
 # get conversion script
 wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet2tidy.pl
 
 # run conversion
 perl spreadsheet2tidy.pl > spreadsheet-phenotypes.tidy.tab
+```
+Step 4d: Take a look at the data
+
+```bash
+head spreadsheet-phenotypes.tidy.tab
 ```
 
 ### Step 5: AMR genotype to Phenotype prediction
