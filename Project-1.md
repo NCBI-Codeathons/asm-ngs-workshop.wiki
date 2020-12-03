@@ -2,14 +2,10 @@
 
 ## Format of these exercises
 
-Everything in a "code block" should be copied and pasted to the terminal window unless it's preceeded by ***EXPECTED OUTPUT:***
+In general what you see in code blocks like the one here should be copied and pasted into the terminal window.
 ```bash
 # For example, you should copy and paste all of this into your terminal window
 echo "Hi $USER"
-```
-***EXPECTED OUTPUT:***
-```
-Hi <your user ID>
 ```
 
 ### Step 1: Get the data
@@ -24,6 +20,7 @@ cd ~/project1/step1
     gsutil cp gs://asm-ngs/project1/step1/singapore_samples_srafull.txt ~/project1/step1
 ```
 ![Step 1a example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step1a.png)
+
 #### Step 1b: Download the sequences
 
 In the interests of time we will only download two of them, but just remove the `| head -2` portion of the command below to download the full set of 105 FASTQ files listed in `singapore_samples_srafull.txt`
@@ -37,27 +34,8 @@ do
     fasterq-dump $acc -O fastq
 done
 ```
-***EXPECTED OUTPUT:***
-```
+![Step 1b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step1b.png)
 
-2020-12-03T02:47:43 prefetch.2.10.8: 1) Downloading 'ERR3653785'...
-2020-12-03T02:47:43 prefetch.2.10.8:  Downloading via HTTPS...
-2020-12-03T02:47:48 prefetch.2.10.8:  HTTPS download succeed
-2020-12-03T02:47:49 prefetch.2.10.8:  'ERR3653785' is valid
-2020-12-03T02:47:49 prefetch.2.10.8: 1) 'ERR3653785' was downloaded successfully
-spots read      : 5,212,051
-reads read      : 10,424,102
-reads written   : 10,424,102
-
-2020-12-03T02:48:00 prefetch.2.10.8: 1) Downloading 'ERR3653784'...
-2020-12-03T02:48:00 prefetch.2.10.8:  Downloading via HTTPS...
-2020-12-03T02:48:07 prefetch.2.10.8:  HTTPS download succeed
-2020-12-03T02:48:08 prefetch.2.10.8:  'ERR3653784' is valid
-2020-12-03T02:48:08 prefetch.2.10.8: 1) 'ERR3653784' was downloaded successfully
-spots read      : 4,961,449
-reads read      : 9,922,898
-reads written   : 9,922,898
-```
 
 Notice that the `prefetch` created a directory for each accession with a special SRA formatted file in it. `fasterq-dump` then extracts the sequences in fastq format from that file. 
 
@@ -99,12 +77,7 @@ bash create_submit_list.sh > submit_list.tsv
 head -3 submit_list.tsv > submit_list_two.tsv 
 cat submit_list_two.tsv
 ```
-***EXPECTED OUTPUT:***
-```
---env ERR	--output ASM
-ERR3653785	gs://asm-ngs-aprasad/project1/step2/asm/ERR3653785.asm.fa
-ERR3653784	gs://asm-ngs-aprasad/project1/step2/asm/ERR3653784.asm.fa
-```
+![Step 2c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step2c.png)
 
 #### Step 2d: Create the dsub command to perform the assembly
 ```bash
@@ -132,7 +105,14 @@ time bash -x assemble
 # You should see new VMs created and running in the VM instances list
 ```
 
-You should have to wait 5-10 minutes for this to finish. You might want to open a new SSH window and run the status check command (see the output of dsub)
+You should have to wait 10-15 minutes for this to finish. You might want to open a new SSH window and run the status check command (see the output of dsub)
+
+This is what you should see if your job as successfully started:
+![Step 2e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step2c.png)
+
+
+Once it is complete (10-15 minutes later) you should see the following if it was successful:
+![Step 2e success example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step1e_complete.png)
 
 _____________
 SHOW SLIDES
@@ -178,6 +158,7 @@ gsutil -m cp gs://asm-ngs-$USER/project1/step2/asm/* ~/project1/step2/asm/
 ```bash
 ls -l asm/*
 ```
+![Step 2f example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step2f.png)
 
 #### Step 2g: In the interests of time we have pre-computed the rest of the assemblies. 
 
@@ -215,6 +196,8 @@ Now check your `submit_list_two.tsv`
 ```bash
 cat submit_list_two.tsv
 ```
+![Step 3b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step3b.png)
+
 
 #### Step 3c: Create the dsub command
 ```bash
@@ -239,6 +222,12 @@ END
 ```bash
 time bash -x run_amrfinder 
 ```
+When you start the dsub successfully it should look something like:
+![Step 3d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step3d.png)
+
+When the job has finished you should get a "SUCCESS" message like:
+![Step 3d success example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step3d_complete.png)
+
 ________________
 SHOW SLIDES
 ________________
@@ -250,6 +239,8 @@ We've run the rest of the assemblies through AMRFinderPlus, so we'll just copy i
 ```bash
 gsutil -m cp -r gs://asm-ngs-$USER/project1/step3/amrfinder ~/project1/step3
 ```
+![Step 3e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step3e.png)
+
 
 ##### You should now see the amrfinder results in ~/project1/step3/amrfinder
 ```bash
@@ -289,6 +280,8 @@ perl spreadsheet2tidy.pl > spreadsheet-phenotypes.tidy.tab
 ```bash
 head spreadsheet-phenotypes.tidy.tab
 ```
+![Step 4d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step4d.png)
+
 
 ### Step 5: AMR genotype to Phenotype prediction
 
@@ -328,7 +321,7 @@ Check on the predicted phenotypes:
 ```bash
 head predicted-phenotypes.tab
 ```
-
+![Step 5b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step5b.png)
 
 ### Step 6: Identify discrepancies between predicted and measured phenotype
 
@@ -366,6 +359,7 @@ Check on the merged phenotype and genotype prediction table:
 head all_phenotypes_predictions.tab
 ```
 
+![Step 6b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step6b.png)
 
 #### Step 6c: Find disagreements
 ```bash
@@ -376,6 +370,7 @@ Take a look at the disagreements file
 ```bash
 d2f disagreements.tab | head
 ```
+![Step 6c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step6c.png)
 
 ### Discuss findings
 
