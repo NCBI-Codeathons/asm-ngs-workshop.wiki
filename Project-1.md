@@ -21,7 +21,7 @@ We've done this task for you because it is complex, time consuming, and illustra
 ```bash
 mkdir -p ~/project1/step1
 cd ~/project1/step1
-    gsutil cp gs://asm-ngs/project1/step1/singapore_samples_srafull.txt .
+    gsutil cp gs://asm-ngs/project1/step1/singapore_samples_srafull.txt ~/project1/step1
 ```
 
 #### Step 1b: Download the sequences
@@ -170,8 +170,8 @@ Once the assemblies are done we're ready to move on.
 
 ```bash
 # copy the assemblies from the bucket onto your local disk.
-mkdir asm
-gsutil -m cp gs://asm-ngs-$USER/project1/step2/asm/* asm/
+mkdir ~/project1/step2/asm
+gsutil -m cp gs://asm-ngs-$USER/project1/step2/asm/* ~/project1/step2/asm/
 ```
 
 #### You should now be able to see the FASTA assemblies you just created. 
@@ -183,7 +183,7 @@ ls -l asm/*
 
 ```bash
 # copy pre-computed assemblies
-gsutil -m cp -r gs://asm-ngs/project1/step2/asm ./
+gsutil -m cp -r gs://asm-ngs/project1/step2/asm ~/project1/step2/
 ```
 
 
@@ -248,7 +248,7 @@ ________________
 We've run the rest of the assemblies through AMRFinderPlus, so we'll just copy in the output files.
 
 ```bash
-gsutil -m cp -r gs://asm-ngs-$USER/project1/step3/amrfinder .
+gsutil -m cp -r gs://asm-ngs-$USER/project1/step3/amrfinder ~/project1/step3
 ```
 
 ##### You should now see the amrfinder results in ~/project1/step3/amrfinder
@@ -258,7 +258,7 @@ ls -l ~/project1/step3/amrfinder
 
 #### Step 3f: Copy pre-computed results for the rest of the samples
 ```bash
-gsutil -m cp -r gs://asm-ngs/project1/step3/amrfinder .
+gsutil -m cp -r gs://asm-ngs/project1/step3/amrfinder ~/project1/step3
 ```
 ### Step 4: Get resistance phenotypes from paper
 
