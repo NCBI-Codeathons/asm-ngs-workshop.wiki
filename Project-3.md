@@ -133,8 +133,8 @@ We'll take a closer look at p_1687 (it turns out the two plasmids are pretty sim
 mkdir -p ~/project3/step4
 cd ~/project3/step4
 
-    ln -s ../step4/*.all.fa .
-    ln -s ../step4/plasmids .
+    ln -s ../step3/*.all.fa .
+    ln -s ../step3/plasmids .
 ```
 
 #### Step 4b: blast assemblies against plasmid references
