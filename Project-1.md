@@ -7,7 +7,7 @@ Everything in a "code block" should be copied and pasted to the terminal window 
 # For example, you should copy and paste all of this into your terminal window
 echo "Hi $USER"
 ```
-**EXPECTED OUTPUT:**
+***EXPECTED OUTPUT:***
 ```
 Hi <your user ID>
 ```
@@ -37,7 +37,7 @@ do
     fasterq-dump $acc -O fastq
 done
 ```
-*EXPECTED OUTPUT:*
+***EXPECTED OUTPUT:***
 ```
 
 2020-12-03T02:47:43 prefetch.2.10.8: 1) Downloading 'ERR3653785'...
