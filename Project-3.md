@@ -1,8 +1,24 @@
 Project 3: Metagenomes and Plasmids
+___________
+GO TO SLIDES
+__________
+Project3. From a set of metagenomic samples
+
+	a. select interesting examples based on reported Resistome
+
+	b. from set of assembled plasmid, select interesting plasmids
+
+	c. pull out reads from a using b as reference and tool readfinder
+
+	d. assemble reads from c using b as reference using saute
+
+	e. compare assembled plasmid against reference plasmid
+
+	f. identify shared plasmids in different metagenomic samples
 
 ### Step 1: Examine Resistome Data from Supplimentary Data 2
 
-[Supplementary File 2](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/supplementary_file_2.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples.
+[Supplementary File 2](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/supplementary_file_2.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples. We will look at this in detail in a few minutes.
 
 ### Step 2: Investigate SRA STAT tool taxonomic content for some of the runs
 
@@ -290,3 +306,5 @@ The p_83 plasmid is similar
 None of the other metagenomics samples generated assemblies using the individual plasmids
 
 The third plasmid did not generate any assemblies against any of the metagenomes
+
+### [Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
