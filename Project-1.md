@@ -128,7 +128,7 @@ END
 #### Step 2e: Run the assembly command
 ```bash
 # Run the assemblies in parallel on new VMs using dsub
-time bash -x assemble 2>&1 > assemble.out
+time bash -x assemble
 # You should see new VMs created and running in the VM instances list
 ```
 
