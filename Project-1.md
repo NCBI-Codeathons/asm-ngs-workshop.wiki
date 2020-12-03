@@ -210,6 +210,12 @@ done >> submit_list.tsv
 head -3 submit_list.tsv > submit_list_two.tsv
 ```
 
+Now check your `submit_list_two.tsv`
+
+```bash
+cat submit_list_two.tsv
+```
+
 #### Step 3c: Create the dsub command
 ```bash
         cat > run_amrfinder <<'END'
