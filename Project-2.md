@@ -29,7 +29,6 @@ gsutil -m cp -r gs://asm-ngs/project2/step2/s6 .
 ```
 
 
-
 ### Step 3: Get the Kuwaiti assemblies from the [NCBI Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates)
 
 In the text of the paper the s6 genomes are reported to be related to Kuwaiti Ab isolates published in a separate study (PMID: 29674542; PRJNA380997 )
@@ -47,6 +46,9 @@ cd ~/project2/step3
 3. Select Assemblies
 4. Select Genomic FASTA
 5. Click Download
+
+![Step 1a example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step3a1.png)
+![Step 1a example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step3a5.png)
 
 You can upload to your bucket using the web interface (see https://console.cloud.google.com/storage/browser?project=asm-ngs-workshop&prefix= and click on your bucket (`asm-ngs-<username>`)
 
