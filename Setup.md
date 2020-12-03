@@ -10,60 +10,60 @@ Log in using the email address and credentials you should have been emailed.
 
 ### Select project *asm-ngs-workshop*
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/projectlogin.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/projectlogin.png)
 
 ### Create a VM based on the asm-ngs-workshop image.
 
 Go to Compute Engine->Virtual Machines -> VM Instances
 _________________________________________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm1.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm1.png)
 
 _________________________________________________________
 Use the name "asm-ngs-$USER" with $USER replaced with your name
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm10.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm10.png)
 _________________________________________________________
 
 Set Region to "us-cental1 (Iowa)" and Zone to "us-cental1a"
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm11.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm11.png)
 _________________________________________________________
 
 In Machine Configuration, set to "e2-standard-8"
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm12.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm12.png)
 _________________________________________________________
 
 Change the standard Boot Disk by clicking on the Change button
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm13.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm13.png)
 _________________________________________________________
 
 Go to Custom Images and choose the "asm-ngs-workshop" image and then hit the select button at the bottom.
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/custom_image_2.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/custom_image_2.png)
 _________________________________________________________
 
 Set allow full Access to all Cloud APIs and allow HTTPs traffic and then hit the Create button at the bottom
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm15.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm15.png)
 
 _________________________________________________________
 ### Log into your new VM
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm7.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm7.png)
 _________________________________________________________
 It will take a few minutes to create the new VM. Once it is running click the *SSH* button to the right of the VM list.
 _________________________________________________________
 
 It may take a few moments to make the connection, transfer SSH keys, etc.
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm8.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm8.png)
 _________________________________________________________
 
 If you successfully login you should be in the terminal and able to type commands in
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm9.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm9.png)
 _________________________________________________________
 
 Once you can log into that VM you should create a Cloud Storage Bucket for the workshop with the following command.
@@ -72,7 +72,7 @@ Once you can log into that VM you should create a Cloud Storage Bucket for the w
 gsutil mb gs://asm-ngs-$USER
 ```
 _________________________________________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/bucket.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/bucket.png)
 _________________________________________________________
 Now you need to configure the sra-toolkit. 
 
@@ -82,9 +82,9 @@ vdb-config -i
 _________________________________________________________
 
 Make sure the Enable remote access is configured (should have an X in the parentheses)
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb1.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/vdb1.png)
 _________________________________________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/vdb2.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/vdb2.png)
 _________________________________________________________
 
 M for main
@@ -104,7 +104,7 @@ Paste in the following command and follow the instructions.
 gcloud auth login
 ```
 _________________________
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/gcloud.png)
+![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/gcloud.png)
 _______________________
 
 ### Make sure your environment is up to date for the workshop
