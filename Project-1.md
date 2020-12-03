@@ -324,6 +324,12 @@ do
 done > predicted-phenotypes.tab
 ```
 
+Check on the predicted phenotypes:
+```bash
+head predicted-phenotypes.tab
+```
+
+
 ### Step 6: Identify discrepancies between predicted and measured phenotype
 
 #### Step 6a: Make working directories
@@ -355,11 +361,20 @@ select trans.c1 samplename, trans.c3 accession, pheno.c2 drug, pheno.c3 phenotyp
 END
     q -t -T -O -q merge_query.sql | awk 'BEGIN {IFS=OFS="\t"} { sub(/^$/, "S", $5)} 1' > all_phenotypes_predictions.tab
 ```
+Check on the merged phenotype and genotype prediction table:
+```bash
+head all_phenotypes_predictions.tab
+```
+
 
 #### Step 6c: Find disagreements
 ```bash
 # find disagreements
 awk '$4 != $5 && !($4 == "I" && $5 == "R") { print }' all_phenotypes_predictions.tab > disagreements.tab
+```
+Take a look at the disagreements file
+```bash
+d2f disagreements.tab | head
 ```
 
 ### Discuss findings
@@ -367,3 +382,5 @@ awk '$4 != $5 && !($4 == "I" && $5 == "R") { print }' all_phenotypes_predictions
 ___________
 SHOW SLIDES
 ___________
+
+Next: [[Project 2]]
