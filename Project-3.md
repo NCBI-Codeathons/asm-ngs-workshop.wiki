@@ -270,3 +270,5 @@ The p_83 plasmid is similar
 None of the other metagenomics samples generated assemblies using the individual plasmids
 
 The third plasmid did not generate any assemblies against any of the metagenomes
+
+### [Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
