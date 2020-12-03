@@ -218,7 +218,7 @@ cat submit_list_two.tsv
 
 #### Step 3c: Create the dsub command
 ```bash
-        cat > run_amrfinder <<'END'
+cat > run_amrfinder <<'END'
 dsub \
   --provider google-cls-v2 \
   --project asm-ngs-workshop \
