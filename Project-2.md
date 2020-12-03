@@ -182,8 +182,9 @@ SNP counts for the remaining s6 isolates are in the hundreds to thousands.
 
 ### Step 5. Generate phylogenetic tree.
 
-ADD PLACEHOLDER ABOUT OPTIONAL STEPS USING PARSNP 
+In the interests of time we've pre-computed these results. The commands we followed are in [[Project 2: Step 5: generate SNP tree]]
+
 _____________
 
 SHOW SLIDES
-____________
+_____________
