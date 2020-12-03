@@ -374,6 +374,20 @@ d2f disagreements.tab | head
 
 ### Discuss findings
 
+
+### Step 7a
+Look at a particular AMRFinder Results
+```
+grep ERR3653785 ~/project1/step6/disagreements.tab
+```
+
+![AMRFinderPlus Results for ERR3653785](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/project1/project1step7a.png)
+### Step 7b
+Look at a particular disagreement
+```
+grep ERR3653785 ~/project1/step6/disagreements.tab
+```
+![Disagreement results for ERR3653785](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/project1/project1step7b.png)
 ___________
 SHOW SLIDES
 ___________

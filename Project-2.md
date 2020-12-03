@@ -2,6 +2,14 @@
 
 In this exercise we will examine one of the clades of _Acinetobacter baumannii_ that the text of the paper says is related to another set of isolates sequenced in Kuwait using sequences available at NCBI Pathogen Detection.
 
+## Overview of steps
+
+- Step 1: Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
+- Step 2: Obtain the cluster s6 genomes from the hybrid assembly file.
+- Step 3: Get the Kuwaiti assemblies from the [NCBI Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates)
+- Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
+- Step 5. Generate phylogenetic tree (optional)
+
 ### Step 1: Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
 
 [Figure 5](https://www.nature.com/articles/s41591-020-0894-4/figures/5) describes several organisms. The phylogenetic trees presented represent clusters of related isolates. The s6 cluster for Acinetobacter baumannii A branch in the [Figure 5c](https://www.nature.com/articles/s41591-020-0894-4/figures/5) tree is described in the paper as being related to isolates from another study.
