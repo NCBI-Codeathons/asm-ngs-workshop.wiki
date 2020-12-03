@@ -39,9 +39,9 @@ Change the standard Boot Disk by clicking on the Change button
 ![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm13.png)
 _________________________________________________________
 
-Go to Snapshots and choose the "asm-ngs-workshop" image and then hit the select button at the bottom.
+Go to Custom Images and choose the "asm-ngs-workshop" image and then hit the select button at the bottom.
 
-![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/createvm14.png)
+![](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/custom_image_2.png)
 _________________________________________________________
 
 Set allow full Access to all Cloud APIs and allow HTTPs traffic and then hit the Create button at the bottom
