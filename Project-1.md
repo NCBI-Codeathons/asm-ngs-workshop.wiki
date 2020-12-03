@@ -264,8 +264,6 @@ gsutil -m cp -r gs://asm-ngs/project1/step3/amrfinder .
 
 We have written a short script to go from the "A. baumannii" tab of [Supplementary Table 6](https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-020-0894-4/MediaObjects/41591_2020_894_MOESM8_ESM.xlsx) from the paper to an easy to work with "tidy" data format. We have already converted the Excel spreadsheet to tab-delimited format by copying and pasting it into a text file.
 
-### Step 4a: Create dirs, and copy data and files and run conversion
-
 #### Step 4a: Create working directory
 ```bash
 mkdir ~/project1/step4
@@ -286,7 +284,7 @@ wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsh
 # run conversion
 perl spreadsheet2tidy.pl > spreadsheet-phenotypes.tidy.tab
 ```
-Step 4d: Take a look at the data
+#### Step 4d: Take a look at the data
 
 ```bash
 head spreadsheet-phenotypes.tidy.tab
