@@ -2,7 +2,7 @@ Project 3: Metagenomes and Plasmids
 
 ### Step 1: Examine Resistome Data from Supplimentary Data 2
 
-[Supplementary File 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-020-0894-4/MediaObjects/41591_2020_894_MOESM4_ESM.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples.
+[Supplementary File 2](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/supplementary_file_2.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples.
 
 ### Step 2: Investigate SRA STAT tool taxonomic content for some of the runs
 
@@ -27,14 +27,14 @@ cd ~/project3/step2
 #### Step 2b: Check out the structure of the STAT tool data:
 
 ```bash
-    bq show --format=prettyjson nih-sra-datastore:sra_tax_analysis_tool.tax_analysis
+bq show --format=prettyjson nih-sra-datastore:sra_tax_analysis_tool.tax_analysis
 ```
 
 #### Step 2c: Run a query against that datastore
 
 ```bash
-    wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project3/check_stat.sql
-    bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
+curl -O https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project3/check_stat.sql
+bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
 ```
 
 ### Step 3: Assemble plasmids

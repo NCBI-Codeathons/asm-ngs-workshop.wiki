@@ -264,13 +264,13 @@ cd ~/project1/step4
 #### Step 4b: Get spreadsheet data
 ```bash
 # get data
-wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet-phenotypes.tab
+curl -O https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet-phenotypes.tab
 ```
 
 #### Step 4c: Convert data to "tidy" format
 ```bash
 # get conversion script
-wget https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet2tidy.pl
+curl -O https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet2tidy.pl
 
 # run conversion
 perl spreadsheet2tidy.pl > spreadsheet-phenotypes.tidy.tab
@@ -302,8 +302,8 @@ ln -s ../step3/amrfinder .
 ln -s ../step1/singapore_samples_srafull.txt .
 
 # get script to convert AMRFinderPlus results to phenotype predictions for comparison
-wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/acinetobacter_amrfinder2phenotype.pl
-wget https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/subclass2phenotype.tab
+curl -O https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/acinetobacter_amrfinder2phenotype.pl
+curl -O https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project1/subclass2phenotype.tab
 chmod 755 acinetobacter_amrfinder2phenotype.pl
 ```
 
