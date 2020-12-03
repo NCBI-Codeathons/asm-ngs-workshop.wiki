@@ -41,6 +41,7 @@ Take a look at the query
 ```bash
 cat check_stat.sql
 ```
+![Step 2c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step2c.png)
 
 #### Step 2d: Run the query against that datastore
 ```bash
@@ -52,6 +53,8 @@ bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
 ```bash
 less -S check_stat.out
 ```
+![Step 2e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step2e.png)
+
 
 ### Step 3: Assemble plasmids
 
@@ -80,6 +83,7 @@ First index the reference plasmids
 ```bash 
 readfinder -A mkdb -i plasmid_references.fasta --mkidx --mkws -o plasmids.ref
 ```
+![Step 3b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3b.png)
 
 Now iterate over the 5 metagenomic readsets and generate a file of extracted reads to speed up the assembly
 
@@ -99,6 +103,8 @@ do
     date
 done
 ```
+Output will be printed as prefetch and readfinder start running. You should see something like this to start:
+![Step 3b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3b-2.png)
 
 ____________
 Go to slides
@@ -113,6 +119,8 @@ ____________
 fgrep '>' plasmid_references.fasta | tr -d '>' > plasmid.list
 cat plasmid.list
 ```
+![Step 3c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3c.png)
+
 
 #### Step 3d: Assemble the reads with SAUTE
 
@@ -134,7 +142,12 @@ do
 done
 
 ```
-You should start seeing something like the following, saute prints a lot of output as it works, so things should go scrolling by at a reasonable clip.
+
+You should start seeing something like the following, SAUTE prints a lot of
+status output as it works, so things should go scrolling by at a reasonable
+clip.
+
+![Step 3d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3d.png)
 
 
 #### Step 3e: Check which readsets produced guided assemblies for each plasmid
@@ -142,10 +155,13 @@ You should start seeing something like the following, saute prints a lot of outp
 ```bash
 ls -l *.all.fa
 ```
+![Step 3e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3e.png)
 
 It looks like there are plasmid assemblies from ERR3209766 and ERR3209768 to p_1687 and p_83.
 
 We'll take a closer look at p_1687 (it turns out the two plasmids are pretty similar)
+
+
 
 ### Step 4: How much of p_1687 is covered by assemblies?
 
@@ -233,16 +249,20 @@ amrfinder -n ERR3209766.p_1687.all.fa --plus > ERR3209766.p_1687.all.amrfinder
 amrfinder -n ERR3209768.p_1687.all.fa --plus > ERR3209768.p_1687.all.amrfinder
 amrfinder -n plasmids/p_1687.fna --plus > p_1687.amrfinder
 ```
+![Step 5b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5b.png)
+
 
 #### Step 5c: Look at AMRFinderPlus reports
 
 ```bash
 d2l p_1687.amrfinder
 ```
+![Step 5c-1 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5c-1.png)
 
 ```bash
 d2l ERR3209766.p_1687.all.amrfinder
 ```
+![Step 5c-2 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5c-2.png)
 
 For a quick gene list view: 
 ```bash
@@ -252,7 +272,7 @@ cut -f 6 p_1687.amrfinder > p_1687.amrfinder.genelist
 
 diff ERR3209766.p_1687.all.amrfinder.genelist ERR3209768.p_1687.all.amrfinder.genelist
 ```
-
+![Step 5c-3 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5c-3.png)
 
 
 ### Discussion
