@@ -52,11 +52,12 @@ cd ~/project2/step3
 
 You can upload to your bucket using the web interface (see https://console.cloud.google.com/storage/browser?project=asm-ngs-workshop&prefix= and click on your bucket (`asm-ngs-<username>`)
 
-#### Step 3b: Copy from your bucket (or copy from ours)
+#### Step 3b: Copy from your bucket (or just copy from ours)
 
 ```bash
 gsutil cp gs://asm-ngs/project2/step3/genome_assemblies_genome_fasta.tar ~/project2/step3/
 ```
+![Step 3b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step3b.png)
 
 #### Step 3c: Unpack the Kuwaiti assemblies
 ```bash
@@ -71,6 +72,7 @@ mv $asmdir asm_kuwait
 # uncompress the FASTA files
 gzip -d asm_kuwait/*.fna.gz
 ```
+![Step 3c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step3c.png)
 
 Check to make sure the assemblies are all there:
 ```bash
@@ -91,6 +93,7 @@ Check the list looks right
 wc -l kuwaiti.genome.ids
 head kuwaiti.genome.ids
 ```
+![Step 3d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step3d.png)
 
 ### Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
 
@@ -117,6 +120,8 @@ First lets check out what the SNP distances look like.
 ```bash
 sort -k3,3n s6.kuwaiti.snpcounts | less
 ```
+![Step 4c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step4c.png)
+
 
 Hmmm... One isolate in s6 (g_4719) looks close to lots of the Kuwaiti isolates...
 
@@ -127,6 +132,7 @@ But the others do not
 ```bash
 sort -k3,3n s6.kuwaiti.snpcounts | grep -v g_4719 | less
 ```
+![Step 4c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step4c.png)
 
 The next nearest neighbor is hundreds of SNPs away.
 
@@ -144,6 +150,8 @@ done | sort -k 2,2n > s6.sizes
 
 cat s6.sizes
 ```
+![Step 4e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step4e.png)
+
 #### Step 4f: Alternative, use samtools faidx
 
 ```bash
@@ -168,6 +176,7 @@ Lets look at the rest
 ```bash
 sort -k 3,3n s6.kuwaiti.snpcounts | grep -v g_4719 | less
 ```
+![Step 4g example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step4g.png)
 
 SNP counts for the remaining s6 isolates are in the hundreds to thousands. 
 
