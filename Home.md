@@ -5,7 +5,7 @@ Introduction to NCBI Pathogen Detection and Google Cloud Based Resources for Pat
 
 # Workshop organization
 
-- Slides
+- Background slides
     * [Part1 - Cloud Basics](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part1_Cloud_Basics.pptx)
     * [Part2 - NCBI in the Cloud](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part2_NCBI_Cloud.pptx)
     * [Part3 - Other Tools](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/ASM_NGS_Workshop_Part3_Other_Tools.pptx) 
