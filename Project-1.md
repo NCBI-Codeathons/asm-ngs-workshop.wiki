@@ -10,6 +10,7 @@ These isolates were sequence, but the assemblies were not deposited in GenBank, 
 - [Step 4](#step-4-get-resistance-phenotypes-from-paper): Get resistance phenotypes from paper
 - [Step 5](#step-5-amr-genotype-to-phenotype-prediction): AMR genotype to phenotype prediction
 - [Step 6](#step-6-identify-discrepancies-between-predicted-and-measured-phenotype): Identify discrepancies between predicted and measured phenotype
+- [Step 7](#step-7-discuss-findings): Discuss findings
 
 ### Format of these exercises
 
@@ -383,24 +384,26 @@ d2f disagreements.tab | head
 ```
 ![Step 6c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step6c.png)
 
-### Discuss findings
+### Step 7: Discuss findings
 
-
-### Step 7a
+####  Step 7a
 Look at a particular AMRFinder Results
 ```
 grep ERR3653785 ~/project1/step6/disagreements.tab
 ```
 
 ![AMRFinderPlus Results for ERR3653785](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/project1/project1step7a.png)
-### Step 7b
+
+####  Step 7b
 Look at a particular disagreement
 ```
 grep ERR3653785 ~/project1/step6/disagreements.tab
 ```
 ![Disagreement results for ERR3653785](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/project1/project1step7b.png)
+
 ___________
 SHOW SLIDES
 ___________
+
 
 Next: [[Project 2]]
