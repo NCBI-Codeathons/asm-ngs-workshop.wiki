@@ -425,7 +425,8 @@ d2f disagreements.tab | head
 ####  Step 7a
 Look at a particular AMRFinder Results
 ```
-grep ERR3653785 ~/project1/step6/disagreements.tab
+grep BETA-LACTAM ~/project1/step5/amrfinder/ERR3653785.amrfinder
+
 ```
 
 ![AMRFinderPlus Results for ERR3653785](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/project1/project1step7a.png)
