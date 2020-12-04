@@ -191,7 +191,7 @@ ls -l *.all.fa
 
 It looks like there are plasmid assemblies from ERR3209766 and ERR3209768 to p_1687 and p_83.
 
-We'll take a closer look at p_1687 (it turns out the two plasmids are pretty similar)
+We'll take a closer look at p_1687
 
 
 ### Step 5: How much of p_1687 is covered by assemblies?
