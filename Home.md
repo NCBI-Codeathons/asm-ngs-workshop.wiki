@@ -12,9 +12,9 @@ Introduction to NCBI Pathogen Detection and Google Cloud Based Resources for Pat
     * [Part4 - Pathogen Detection](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/slides/ASM_NGS_Workshop_Part4_Pathogen_Detection.pptx)
     * [Part5 - Background to Analysis](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/slides/ASM_NGS_Workshop_Part5_Background_Analysis.pptx)
 
-All three parts of the analysis during the workshop are from this paper: [Chng, Li, and Bertrand et al., 2020](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/) - [Archived PDF](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/s41591-020-0894-4.pdf)
-
 ## Exercises
+
+All three parts of the analysis during the workshop are from this paper: [Chng, Li, and Bertrand et al., 2020](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/) - [Archived PDF](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/s41591-020-0894-4.pdf)
 
 - [[Setup]] -- Getting started with GCP, creating your VM and bucket
 - [[Project 1]] -- examine resistome of Acinetobacter baumannii set with NCBI AMRFinderPlus tool
