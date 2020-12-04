@@ -350,6 +350,6 @@ ____________
 
 This step is **optional**
 
-[How we performed Step 7 using ElasticBLAST](Project-3:-Step-6:-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
+[How we performed Step 7 using ElasticBLAST](Project-3:-Step-6:-Optional-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
 
 
