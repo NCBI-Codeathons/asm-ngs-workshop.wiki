@@ -1,5 +1,7 @@
 ## Commands to generate a SNP tree using PARSNP
 
+Parsnp leverages contextual information provided by multi-alignments surrounding SNP sites for filtration/cleaning, in addition to existing tools for recombination detection/filtration and phylogenetic reconstruction.
+
 ### Step 1: Set up directories and link in necessary files
 
 ```bash
@@ -67,11 +69,19 @@ harvesttools -i $dir/parsnp.ggr -S output.snps
 harvesttools -i $dir/parsnp.ggr -V output.vcf
 cp $dir/parsnp.tree .
 ```
+### Step 5
 
-### Step 5: (optional) Run a maximum compatiblity tree
+Check recombination filtering in parsnp by PhiPack
+
+```
+cut -f1-8 *vcf | grep REC
+```
+![Recombination filter shown in VCF of parsnp results](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/project2/parsnp.png)
+### Step 6: (optional) Run a maximum compatiblity tree
 
 This uses the compat tree inference program, available at https://ftp.ncbi.nih.gov/pub/jcherry/compat/compat-0.8.3.tar.gz.
 
 ```bash
 compat output.snps output.compat.tre
 ```
+This will not work in the worskhop image as compat has not been installed.
