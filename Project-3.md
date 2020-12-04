@@ -35,7 +35,7 @@ BLAST.
     - [Step 6b](#step-6b-run-amrfinderplus-on-the-plasmids-and-assemblies): Run AMRFinderPlus on the plasmids and assemblies
     - [Step 6c](#step-6c-look-at-amrfinderplus-reports): Look at AMRFinderPlus reports
   + [Discussion](#discussion)
-  + [Step 6](#step-6-use-elasticblast-to-blast-our-newly-assembled-plasmids-against-nr): (Optional) Use ElasticBLAST to blast our newly-assembled plasmids against NR
+  + [Step 7](#step-7-use-elasticblast-to-blast-our-newly-assembled-plasmids-against-nr): (Optional) Use ElasticBLAST to blast our newly-assembled plasmids against NR
 
 ### Step 1: Extract reads using ReadFinder
 
@@ -346,8 +346,8 @@ ____________
 GO TO SLIDES
 ____________
 
-### Step 6: Use ElasticBLAST to blast our newly-assembled plasmids against NR
+### Step 7: Use ElasticBLAST to blast our newly-assembled plasmids against NR
 
-[How we performed Step 6 using ElasticBLAST](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
+[How we performed Step 7 using ElasticBLAST](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
 
 
