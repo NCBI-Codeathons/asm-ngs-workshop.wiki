@@ -210,4 +210,4 @@ _____________
 SHOW SLIDES
 _____________
 
-Go on to [[Project 3]]
+Next: [[Project 3]]
