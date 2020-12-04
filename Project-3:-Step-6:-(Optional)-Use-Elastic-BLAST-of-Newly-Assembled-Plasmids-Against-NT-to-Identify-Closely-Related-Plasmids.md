@@ -1,7 +1,7 @@
 This is an optional step to showcase how to use ElasticBLAST. We will take the three plasmids we generated and blast them at NT database to observe similarities.
 
 
-### Step 1
+### Step 6a
 
 Copy the plasmids to your bucket
 
@@ -10,7 +10,7 @@ cat *.fa >all.plasmids.fna
 gsutil -m cp all.plasmids.fna gs://asm-ngs-$USER
 ```
 
-### Step 2
+### Step 6b
 Create blast configuration file for ElasticBLAST
 
 ```
@@ -32,7 +32,7 @@ options = -word_size 256 -evalue 0.01 -outfmt 6
 END
 ```
 
-### Step 3
+### Step 6c
 Execute ElasticBLAST
 
 ```
