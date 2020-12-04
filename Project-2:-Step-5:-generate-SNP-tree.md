@@ -77,6 +77,9 @@ Check recombination filtering in parsnp by PhiPack
 cut -f1-8 *vcf | grep REC
 ```
 ![Recombination filter shown in VCF of parsnp results](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/images/project2/parsnp.png)
+
+Recombination filter shown in VCF of parsnp results
+
 ### Step 6: (optional) Run a maximum compatiblity tree
 
 This uses the compat tree inference program, available at https://ftp.ncbi.nih.gov/pub/jcherry/compat/compat-0.8.3.tar.gz.
@@ -84,4 +87,4 @@ This uses the compat tree inference program, available at https://ftp.ncbi.nih.g
 ```bash
 compat output.snps output.compat.tre
 ```
-This will not work in the worskhop image as compat has not been installed.
+**This will not work in the worskhop image as compat has not been installed.**
