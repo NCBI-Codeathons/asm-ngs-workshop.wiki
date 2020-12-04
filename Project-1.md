@@ -278,6 +278,12 @@ cd ~/project1/step4
 # get data
 curl -O https://raw.githubusercontent.com/evolarjun/workshop/main/project1/spreadsheet-phenotypes.tab
 ```
+What does the spreadsheet data look like?
+
+```bash
+head spreadsheet-phenotypes.tab | d2f
+```
+![Step 4b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step4b.png)
 
 #### Step 4c: Convert data to "tidy" format
 ```bash
