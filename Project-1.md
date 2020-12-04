@@ -2,7 +2,7 @@
 
 ## Format of these exercises
 
-In general what you see in code blocks like the one here should be copied and pasted into the terminal window.
+In general what you see in code blocks should be copied and pasted into the terminal window. E.g.:
 ```bash
 # For example, you should copy and paste all of this into your terminal window
 echo "Hi $USER"
