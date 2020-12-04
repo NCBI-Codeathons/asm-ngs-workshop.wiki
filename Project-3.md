@@ -1,11 +1,10 @@
 Project 3: Metagenomes and Plasmids
 
-- Step 1: Extract reads using ReadFinder
-- Step 2: Examine Resistome Data from Supplimentary Data 2
-- Step 3: Investigate SRA STAT tool taxonomic content for some of the runs
-- Step 4: Assemble reads with SAUTE
-- Step 5: How much of p_1687 is covered by assemblies?
-- 
+- [Step 1](#step-1-extract-reads-using-readfinder): Extract reads using ReadFinder
+- [Step 2](#step-2-examine-resistome-data-from-supplimentary-data-2): Examine Resistome Data from Supplimentary Data 2
+- [Step 3](#step-3-investigate-sra-stat-tool-taxonomic-content-for-some-of-the-runs): Investigate SRA STAT tool taxonomic content for some of the runs
+- [Step 4](#step-4-assemble-reads-with-saute): Assemble reads with SAUTE
+- [Step 5](#step-5-how-much-of-p_1687-is-covered-by-assemblies): How much of p_1687 is covered by assemblies?
 
 Project 3. From a set of metagenomic samples
 
