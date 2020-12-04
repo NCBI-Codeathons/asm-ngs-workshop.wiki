@@ -323,7 +323,7 @@ None of the other metagenomics samples generated assemblies using the individual
 The third plasmid did not generate any assemblies against any of the metagenomes
 
 ____________
-Go to slides
+GO TO SLIDES
 ____________
 
 ### [Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)

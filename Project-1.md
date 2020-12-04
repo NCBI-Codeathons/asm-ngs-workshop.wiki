@@ -12,6 +12,42 @@ These isolates were sequence, but the assemblies were not deposited in GenBank, 
 - [Step 6](#step-6-identify-discrepancies-between-predicted-and-measured-phenotype): Identify discrepancies between predicted and measured phenotype
 - [Step 7](#step-7-discuss-findings): Discuss findings
 
+____
+
+  + [Format of these exercises](#format-of-these-exercises)
+  + [Step 1](#step-1--get-the-data): Get the data
+    - [Step 1a)](#step-1a--identify-the-accessions-for-the-phenotyped--acinetobacter-baumannii-): Identify the accessions for the phenotyped _Acinetobacter baumannii_
+    - [Step 1b](#step-1b--download-the-sequences): Download the sequences
+  + [Step 2](#step-2--assemble-isolates-using-skesa): Assemble isolates using SKESA
+    - [Step 2a](#step-2a--create-a-working-directory): Create a working directory
+    - [Step 2b](#step-2b--link-in-the-sample-accession-file-from-the-previous-step): Link in the sample accession file from the previous step
+    - [Step 2c](#step-2c--create-the-submit-listtsv-file-which-is-used-to-tell--dsub--what-parameters-to-parallelize): Create the submit_list.tsv file which is used to tell `dsub` what parameters to parallelize
+    - [Step 2d](#step-2d--create-the-dsub-command-to-perform-the-assembly): Create the dsub command to perform the assembly
+    - [Step 2e](#step-2e--run-the-assembly-command): Run the assembly command
+    - [Step 2f](#step-2f--copy-the-assemblies-you-just-made-from-the-bucket-to-your-vm-disk): Copy the assemblies you just made from the bucket to your VM disk
+    - [Step 2g](#step-2g--in-the-interests-of-time-we-have-pre-computed-the-rest-of-the-assemblies): In the interests of time we have pre-computed the rest of the assemblies.
+  + [Step 3](#step-3--run-amrfinderplus-on-the-assemblies): Run AMRFinderPlus on the assemblies
+    - [Step 3a](#step-3a---create-directories): Create directories
+    - [Step 3b](#step-3b--create-the-submit-listtsv-file): Create the submit_list.tsv file
+    - [Step 3c](#step-3c--create-the-dsub-command): Create the dsub command
+    - [Step 3d](#step-3d--run-dsub): Run dsub
+    - [Step 3e](#step-3e--copy-amrfinder-files-from-bucket-to-local-disk): Copy amrfinder files from bucket to local disk
+    - [Step 3f](#step-3f--copy-pre-computed-results-for-the-rest-of-the-samples): Copy pre-computed results for the rest of the samples
+  + [Step 4](#step-4--get-resistance-phenotypes-from-paper): Get resistance phenotypes from paper
+    - [Step 4a](#step-4a--create-working-directory): Create working directory
+    - [Step 4b](#step-4b--get-spreadsheet-data): Get spreadsheet data
+    - [Step 4c](#step-4c--convert-data-to--tidy--format): Convert data to "tidy" format
+    - [Step 4d](#step-4d--take-a-look-at-the-data): Take a look at the data
+  + [Step 5](#step-5--amr-genotype-to-phenotype-prediction): AMR genotype to phenotype prediction
+    - [Step 5a](#step-5a--set-up-directory-and-get-script): Set up directory and get script
+    - [Step 5b](#step-5b--convert-amrfinderplus-output-files-to-phenotypic-predictions): Convert AMRFinderPlus output files to phenotypic predictions
+  + [Step 6](#step-6--identify-discrepancies-between-predicted-and-measured-phenotype): Identify discrepancies between predicted and measured phenotype
+    - [Step 6a](#step-6a--make-working-directories): Make working directories
+    - [Step 6b](#step-6b--merge-tables): Merge tables
+    - [Step 6c](#step-6c--find-disagreements): Find disagreements
+  + [Step 7](#step-7--discuss-findings): Discuss findings
+
+
 ### Format of these exercises
 
 In general what you see in code blocks should be copied and pasted into the terminal window. E.g.:
