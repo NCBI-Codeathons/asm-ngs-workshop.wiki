@@ -38,3 +38,5 @@ Execute ElasticBLAST
 ```
 elastic-blast submit --cfg blast.cfg --loglevel DEBUG
 ```
+
+**This does not work in asm-ngs-workshop, but did work in a different project.**
