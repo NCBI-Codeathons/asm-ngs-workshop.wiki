@@ -150,11 +150,11 @@ time bash -x assemble
 You should have to wait 10-15 minutes for this to finish. You might want to open a new SSH window and run the status check command (see the output of dsub)
 
 This is what you should see if your job as successfully started:
-![Step 2e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step2c.png)
+![Step 2e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step2e.png)
 
 
 Once it is complete (10-15 minutes later) you should see the following if it was successful:
-![Step 2e success example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step1e_complete.png)
+![Step 2e success example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step2e_complete.png)
 
 _____________
 SHOW SLIDES
