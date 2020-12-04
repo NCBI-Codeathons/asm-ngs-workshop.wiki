@@ -180,8 +180,9 @@ clip.
 
 ![Step 4c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step4c.png)
 
+This step should take 3-7 minutes to complete.
 
-#### Step 4d: Check which readsets produced guided assemblies for each plasmid
+#### Step 4d: Check which read-sets produced guided assemblies for each plasmid
 
 ```bash
 ls -l *.all.fa
@@ -191,7 +192,6 @@ ls -l *.all.fa
 It looks like there are plasmid assemblies from ERR3209766 and ERR3209768 to p_1687 and p_83.
 
 We'll take a closer look at p_1687 (it turns out the two plasmids are pretty similar)
-
 
 
 ### Step 5: How much of p_1687 is covered by assemblies?
@@ -321,9 +321,11 @@ The p_83 plasmid is similar
 None of the other metagenomics samples generated assemblies using the individual plasmids
 
 The third plasmid did not generate any assemblies against any of the metagenomes
+
 ____________
 Go to slides
 ____________
+
 ### [Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
 
 
