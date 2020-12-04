@@ -70,7 +70,7 @@ cp $dir/parsnp.tree .
 
 ### Step 5: (optional) Run a maximum compatiblity tree
 
-This uses our compat tree inference program, available at https://ftp.ncbi.nih.gov/pub/jcherry/compat/.
+This uses the compat tree inference program, available at https://ftp.ncbi.nih.gov/pub/jcherry/compat/compat-0.8.3.tar.gz.
 
 ```bash
 compat output.snps output.compat.tre
