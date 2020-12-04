@@ -130,9 +130,7 @@ less -S check_stat.out
 ![Step 3e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3e.png)
 
 
-____________
-Go to slides
-____________
+
 
 ### Step 4: Assemble reads with SAUTE
 
@@ -325,7 +323,9 @@ The p_83 plasmid is similar
 None of the other metagenomics samples generated assemblies using the individual plasmids
 
 The third plasmid did not generate any assemblies against any of the metagenomes
-
+____________
+Go to slides
+____________
 ### [Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
 
 
