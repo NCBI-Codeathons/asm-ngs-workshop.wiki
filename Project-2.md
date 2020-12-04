@@ -4,7 +4,7 @@ In this exercise we will examine one of the clades of _Acinetobacter baumannii_ 
 
 **Table of contents**
 
-  + [Step 1](#step-1-get-the-data): Examine Figure 5 in the paper
+  + [Step 1](#step-1-examine-figure-5-in-the-paper): Examine Figure 5 in the paper
   + [Step 2](#step-2-obtain-the-cluster-s6-genomes-from-the-hybrid-assembly-file): Obtain the cluster s6 genomes from the hybrid assembly file.
     - [Step 2a](#step-2a-create-working-directory): Create working directory
     - [Step 2b](#step-2b-copy-in-cluster-s6-genomes): Copy in cluster s6 genomes
