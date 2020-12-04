@@ -1,4 +1,5 @@
-**[[Home]]**<br>
+**[[Home]]**
+
 **[[Setup]]**
 
 **[[Project 1]]** Comparison of genotype to phenotype
