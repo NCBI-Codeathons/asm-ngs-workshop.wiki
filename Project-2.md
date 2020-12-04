@@ -4,11 +4,11 @@ In this exercise we will examine one of the clades of _Acinetobacter baumannii_ 
 
 **Table of contents**
 
-  + [Step 1](#step-1-examine-figure-5-in-the-paper-https-wwwnaturecom-articles-s41591-020-0894-4-email-correspondent-c1): Examine Figure 5 in the paper
+  + [Step 1](#step-1-get-the-data): Examine Figure 5 in the paper
   + [Step 2](#step-2-obtain-the-cluster-s6-genomes-from-the-hybrid-assembly-file): Obtain the cluster s6 genomes from the hybrid assembly file.
     - [Step 2a](#step-2a-create-working-directory): Create working directory
     - [Step 2b](#step-2b-copy-in-cluster-s6-genomes): Copy in cluster s6 genomes
-  + [Step 3](#step-3-get-the-kuwaiti-assemblies-from-the-ncbi-pathogen-detection-isolates-browser-https-wwwncbinlmnihgov-pathogens-isolates): Get the Kuwaiti assemblies from the NCBI Pathogen Detection Isolates Browser
+  + [Step 3](#step-3-run-amrfinderplus-on-the-assemblies): Get the Kuwaiti assemblies from the NCBI Pathogen Detection Isolates Browser
     - [Step 3a](#step-3a-make-a-working-directory): Make a working directory
     - [Step 3b](#step-3b-copy-from-your-bucket-or-just-copy-from-ours): Copy from your bucket (or just copy from ours)
     - [Step 3c](#step-3c-unpack-the-kuwaiti-assemblies): Unpack the Kuwaiti assemblies
