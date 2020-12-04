@@ -21,7 +21,7 @@ In this exercise we will examine one of the clades of _Acinetobacter baumannii_ 
     - [Step 4e](#step-4e--lets-check-on-the-sizes-of-the-assemblies): Lets check on the sizes of the assemblies
     - [Step 4f](#step-4f--alternative--use-samtools-faidx): Alternative, use samtools faidx
     - [Step 4g](#step-4g--check-rest-of-snp-counts): check rest of SNP counts
-  + [Step 5](#step-5-generate-phylogenetic-tree). Generate phylogenetic tree.
+  + [Step 5](#step-5-generate-phylogenetic-tree): Generate phylogenetic tree.
 
 ### Step 1: Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
 
@@ -201,7 +201,7 @@ sort -k 3,3n s6.kuwaiti.snpcounts | grep -v g_4719 | less
 
 SNP counts for the remaining s6 isolates are in the hundreds to thousands. 
 
-### Step 5. Generate phylogenetic tree.
+### Step 5: Generate phylogenetic tree
 
 In the interests of time we've pre-computed these results. The commands we followed are in [[Project 2: Step 5: generate SNP tree]]
 
@@ -211,3 +211,4 @@ SHOW SLIDES
 _____________
 
 Next: [[Project 3]]
+

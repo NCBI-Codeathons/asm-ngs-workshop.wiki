@@ -10,12 +10,31 @@ using a tool called ReadFinder then assemble them with the guided assembler
 SAUTE, and look at how well those assemblies cover one of the plasmids using
 BLAST.
 
-- [Step 1](#step-1-extract-reads-using-readfinder): Extract reads using ReadFinder
-- [Step 2](#step-2-examine-resistome-data-from-supplimentary-data-2): Examine Resistome Data from Supplimentary Data 2
-- [Step 3](#step-3-investigate-sra-stat-tool-taxonomic-content-for-some-of-the-runs): Investigate SRA STAT tool taxonomic content for some of the runs
-- [Step 4](#step-4-assemble-reads-with-saute): Assemble reads with SAUTE
-- [Step 5](#step-5-how-much-of-p_1687-is-covered-by-assemblies): How much of p_1687 is covered by assemblies?
+**Table of contents**
 
+  + [Step 1](#step-1--extract-reads-using-readfinder): Extract reads using ReadFinder
+    - [Step 1a](#step-1a--get-target-plasmid-sequences): Get target plasmid sequences
+    - [Step 1b](#step-1b--extract-reads-likely-aligning-to-the-plasmids-using-readfinder): Extract reads likely aligning to the plasmids using ReadFinder
+  + [Step 2](#step-2--examine-resistome-data-from-supplimentary-data-2): Examine Resistome Data from Supplimentary Data 2
+  + [Step 3](#step-3--investigate-sra-stat-tool-taxonomic-content-for-some-of-the-runs): Investigate SRA STAT tool taxonomic content for some of the runs
+    - [Step 3a](#step-3a--create-working-directory): Create working directory
+    - [Step 3b](#step-3b--check-out-the-structure-of-the-stat-tool-data-): Check out the structure of the STAT tool data:
+    - [Step 3c](#step-3c--run-a-query-against-that-datastore): Run a query against that datastore
+    - [Step 3d](#step-3d--run-the-query-against-that-datastore): Run the query against that datastore
+    - [Step 3e](#step-3e--look-at-the-results): Look at the results
+  + [Step 4](#step-4--assemble-reads-with-saute): Assemble reads with SAUTE
+    - [Step 4a](#step-4a--create-working-directories-and-link-in-files-we-need): Create working directories and link in files we need
+    - [Step 4b](#step-4b--get-a-list-of-plasmids-to-run-on): Get a list of plasmids to run on
+    - [Step 4c](#step-4c--assemble-the-reads-with-saute): Assemble the reads with SAUTE
+    - [Step 4d](#step-4d--check-which-read-sets-produced-guided-assemblies-for-each-plasmid): Check which read-sets produced guided assemblies for each plasmid
+  + [Step 5](#step-5--how-much-of-p-1687-is-covered-by-assemblies-): How much of p_1687 is covered by assemblies?
+    - [Step 5a](#step-5a--make-working-directories-and-link-in-files-we-need): Make working directories and link in files we need
+    - [Step 5b](#step-5b--blast-assemblies-against-plasmid-references): blast assemblies against plasmid references
+  + [Step 6](#step-6--look-at-amr-gene-content-of-the-reference-plasmid-and-the-assemblies-using-amrfinderplus): Look at AMR gene content of the reference plasmid and the assemblies using AMRFinderPlus
+    - [Step 6a](#step-6a--make-working-directory-and-link-in-files): Make working directory and link in files
+    - [Step 6b](#step-6b--run-amrfinderplus-on-the-plasmids-and-assemblies): Run AMRFinderPlus on the plasmids and assemblies
+    - [Step 6c](#step-6c--look-at-amrfinderplus-reports): Look at AMRFinderPlus reports
+  + [Discussion](#discussion)
 
 ### Step 1: Extract reads using ReadFinder
 
@@ -326,6 +345,8 @@ ____________
 GO TO SLIDES
 ____________
 
-### [Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
+### Step 6: Use ElasticBLAST to blast our newly-assembled plasmids against NR
+
+[Step 6](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
 
 
