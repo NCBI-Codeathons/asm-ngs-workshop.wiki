@@ -24,3 +24,5 @@
 - [Step 3](Project-3#step-3-investigate-sra-stat-tool-taxonomic-content-for-some-of-the-runs): Investigate SRA STAT tool taxonomic content
 - [Step 4](Project-3#step-4-assemble-reads-with-saute): Assemble reads with SAUTE
 - [Step 5](Project-3#step-5-how-much-of-p_1687-is-covered-by-assemblies): How much of p_1687 is covered by assemblies?
+- [Step 6](Project-3#step-6-look-at-amr-gene-content-of-the-reference-plasmid-and-the-assemblies-using-amrfinderplus): Look at AMR gene content of the reference plasmid and the assemblies using AMRFinderPlus
+- [Step 7](Project-3#step-7-use-elasticblast-to-blast-our-newly-assembled-plasmids-against-nr): (optional) Use ElasticBLAST to blast our newly-assembled plasmids against NR
