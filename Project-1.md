@@ -4,17 +4,8 @@ We're going to examine a set of _Acinetobacter_ from [Cartography of opportunist
 
 These isolates were sequence, but the assemblies were not deposited in GenBank, so we're going to assemble them from reads using SKESA, search for AMR genes using AMRFinderPlus, predict phenotype from genotype based on AMRFinderPlus results, and compare the predictions with the measured phenotypes from the paper.
 
-- [Step 1](#step-1-get-the-data): Get the data
-- [Step 2](#step-2-assemble-isolates-using-skesa): Assemble isolates using SKESA
-- [Step 3](#step-3-run-amrfinderplus-on-the-assemblies): Run AMRFinderPlus on the assemblies
-- [Step 4](#step-4-get-resistance-phenotypes-from-paper): Get resistance phenotypes from paper
-- [Step 5](#step-5-amr-genotype-to-phenotype-prediction): AMR genotype to phenotype prediction
-- [Step 6](#step-6-identify-discrepancies-between-predicted-and-measured-phenotype): Identify discrepancies between predicted and measured phenotype
-- [Step 7](#step-7-discuss-findings): Discuss findings
+**Table of Contents**
 
-____
-
-  + [Format of these exercises](#format-of-these-exercises)
   + [Step 1](#step-1--get-the-data): Get the data
     - [Step 1a)](#step-1a--identify-the-accessions-for-the-phenotyped--acinetobacter-baumannii-): Identify the accessions for the phenotyped _Acinetobacter baumannii_
     - [Step 1b](#step-1b--download-the-sequences): Download the sequences
