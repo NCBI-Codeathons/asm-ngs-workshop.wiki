@@ -4,11 +4,11 @@ In this exercise we will examine one of the clades of _Acinetobacter baumannii_ 
 
 ## Overview of steps
 
-- Step 1: Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
-- Step 2: Obtain the cluster s6 genomes from the hybrid assembly file.
-- Step 3: Get the Kuwaiti assemblies from the [NCBI Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates)
-- Step 4: Compare Kuwaiti assemblies to s6 cluster assemblies
-- Step 5. Generate phylogenetic tree (optional)
+- [Step 1](#step-1-examine-figure-5-in-the-paper): Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
+- [Step 2](#step-2-obtain-the-cluster-s6-genomes-from-the-hybrid-assembly-file): Obtain the cluster s6 genomes from the hybrid assembly file.
+- [Step 3](#step-3-get-the-kuwaiti-assemblies-from-the-ncbi-pathogen-detection-isolates-browser): Get the Kuwaiti assemblies from the [NCBI Pathogen Detection Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates)
+- [Step 4](#step-4-compare-kuwaiti-assemblies-to-s6-cluster-assemblies): Compare Kuwaiti assemblies to s6 cluster assemblies
+- [Step 5](#step-5-generate-phylogenetic-tree): Generate phylogenetic tree (optional)
 
 ### Step 1: Examine Figure 5 in the [paper](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
 

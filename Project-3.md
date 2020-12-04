@@ -1,4 +1,4 @@
-Project 3: Metagenomes and Plasmids
+# Project 3: Metagenomes and Plasmids
 
 In this project we're going to examine a set of metagenomes. We're going to look at them in two ways:
 
