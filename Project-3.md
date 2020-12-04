@@ -16,19 +16,6 @@ BLAST.
 - [Step 4](#step-4-assemble-reads-with-saute): Assemble reads with SAUTE
 - [Step 5](#step-5-how-much-of-p_1687-is-covered-by-assemblies): How much of p_1687 is covered by assemblies?
 
-Project 3. From a set of metagenomic samples
-
-	a. select interesting examples based on reported Resistome
-
-	b. from set of assembled plasmid, select interesting plasmids
-
-	c. pull out reads from a using b as reference and tool readfinder
-
-	d. assemble reads from c using b as reference using saute
-
-	e. compare assembled plasmid against reference plasmid
-
-	f. identify shared plasmids in different metagenomic samples
 
 ### Step 1: Extract reads using ReadFinder
 

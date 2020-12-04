@@ -1,6 +1,17 @@
-## Comparison of genotype to phenoptye for _Acinetobacter_ from [Cartography of opportunistic pathogens and antibiotic resistance genes in a tertiary hospital environment](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/)
+## Comparison of genotype to phenoptye for a set of isolates
 
-## Format of these exercises
+We're going to examine a set of _Acinetobacter_ from [Cartography of opportunistic pathogens and antibiotic resistance genes in a tertiary hospital environment](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/) that have phenotypes listed in Supplementary Data from the paper.
+
+These isolates were sequence, but the assemblies were not deposited in GenBank, so we're going to assemble them from reads using SKESA, search for AMR genes using AMRFinderPlus, predict phenotype from genotype based on AMRFinderPlus results, and compare the predictions with the measured phenotypes from the paper.
+
+- [Step 1](#step-1-get-the-data): Get the data
+- [Step 2](#step-2-assemble-isolates-using-skesa): Assemble isolates using SKESA
+- [Step 3](#step-3-run-amrfinderplus-on-the-assemblies): Run AMRFinderPlus on the assemblies
+- [Step 4](#step-4-get-resistance-phenotypes-from-paper): Get resistance phenotypes from paper
+- [Step 5](#step-5-amr-genotype-to-phenotype-prediction): AMR genotype to phenotype prediction
+- [Step 6](#step-6-identify-discrepancies-between-predicted-and-measured-phenotype): Identify discrepancies between predicted and measured phenotype
+
+### Format of these exercises
 
 In general what you see in code blocks should be copied and pasted into the terminal window. E.g.:
 ```bash
@@ -283,7 +294,7 @@ head spreadsheet-phenotypes.tidy.tab
 ![Step 4d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step4d.png)
 
 
-### Step 5: AMR genotype to Phenotype prediction
+### Step 5: AMR genotype to phenotype prediction
 
 This step is not trivial for many taxa. For some drugs especially, _Acinetobacter baumannii_ is particularly difficult. For Acinetobacter we have codified what we do know in a small script, but even then, the presence of chromosomal carbapenemases and efflux pumps complicates interpretation.
 
