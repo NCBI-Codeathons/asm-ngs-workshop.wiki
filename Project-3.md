@@ -348,6 +348,8 @@ ____________
 
 ### Step 7: Use ElasticBLAST to blast our newly-assembled plasmids against NR
 
+This step is **optional**
+
 [How we performed Step 7 using ElasticBLAST](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
 
 
