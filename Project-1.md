@@ -370,7 +370,7 @@ select trans.c1 samplename, trans.c3 accession, pheno.c2 drug, pheno.c3 phenotyp
     on pred.c1 = trans.c3
    and pred.c2 = pheno.c2
 END
-    q -t -T -O -q merge_query.sql | awk 'BEGIN {IFS=OFS="\t"} { sub(/^$/, "S", $5)} 1' > all_phenotypes_predictions.tab
+q -t -T -O -q merge_query.sql | awk 'BEGIN {IFS=OFS="\t"} { sub(/^$/, "S", $5)} 1' > all_phenotypes_predictions.tab
 ```
 Check on the merged phenotype and genotype prediction table:
 ```bash
