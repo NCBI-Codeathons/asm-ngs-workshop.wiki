@@ -67,6 +67,7 @@ done
 Output will be printed as prefetch and readfinder start running. You should see something like this to start:
 ![Step 1b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step1b-2.png)
 
+This should take 5-10 minutes to complete.
 
 _____________
 GO TO SLIDES
