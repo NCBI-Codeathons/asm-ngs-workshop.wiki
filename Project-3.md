@@ -66,7 +66,7 @@ readfinder -A mkdb -i plasmid_references.fasta --mkidx --mkws -o plasmids.ref
 ```
 ![Step 1b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step1b.png)
 
-Now iterate over the 5 metagenomic readsets and generate a file of extracted reads to speed up the assembly
+Now iterate over the 3 metagenomic readsets and generate a file of extracted reads to speed up the assembly
 
 ```bash
 date
