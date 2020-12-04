@@ -1,5 +1,15 @@
 Project 3: Metagenomes and Plasmids
 
+In this project we're going to examine a set of metagenomes. We're going to look at them in two ways:
+
+1. Look at the results of the "STAT" tool from SRA for taxanomic representation
+2. From a set of assembled plasmids we've selected some interesting ones, and
+try to identify and assemble them out of a few metagenomes. We'll
+pull out reads from the metagenomes that are likely to be from the plasmids
+using a tool called ReadFinder then assemble them with the guided assembler
+SAUTE, and look at how well those assemblies cover one of the plasmids using
+BLAST.
+
 - [Step 1](#step-1-extract-reads-using-readfinder): Extract reads using ReadFinder
 - [Step 2](#step-2-examine-resistome-data-from-supplimentary-data-2): Examine Resistome Data from Supplimentary Data 2
 - [Step 3](#step-3-investigate-sra-stat-tool-taxonomic-content-for-some-of-the-runs): Investigate SRA STAT tool taxonomic content for some of the runs
