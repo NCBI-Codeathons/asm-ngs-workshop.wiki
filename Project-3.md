@@ -1,8 +1,8 @@
 Project 3: Metagenomes and Plasmids
-___________
-GO TO SLIDES
-__________
-Project3. From a set of metagenomic samples
+
+- Step 1: Extract reads using ReadFinder
+
+Project 3. From a set of metagenomic samples
 
 	a. select interesting examples based on reported Resistome
 
@@ -16,82 +16,26 @@ Project3. From a set of metagenomic samples
 
 	f. identify shared plasmids in different metagenomic samples
 
-### Step 1: Examine Resistome Data from Supplimentary Data 2
-
-[Supplementary File 2](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/supplementary_file_2.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples. We will look at this in detail in a few minutes.
-
-### Step 2: Investigate SRA STAT tool taxonomic content for some of the runs
-
-We're going to be looking more closely at a subset of the runs listed here:
-
-|Date of Collection | Sample ID | Timepoint Hospital | Floor | Ward Type        | Ward/Room Number |   Sample Type  | Bed Number | Surface Material | Illumina Library ID | SRR             |
-| ----------------- | --------- | ------------------ | ----- | ---------------- | ---------------- | -------------- | ---------- | ---------------- | ------------------- | --------------- |
-|        2017-11-28 | HMBR127_02|         2          |     8 | Isolation room   |                3 | Bed Rail       |            | Plastic          | WEE037              |      ERR3209766 |
-|        2017-11-24 | HMBR133   |         1          |    11 | Isolation room   |                5 | Bed Rail       |            | Plastic          | WEE039              |      ERR3209768 |
-|        2017-11-23 | HMBL103   |         1          |     7 | Standard         |                3 | Bedside Locker | 5          | Wood             | WEE120              |      ERR3209849 |
-
-
-#### Step 2a: Create working directory
-
-```bash
-mkdir -p ~/project3/step2
-cd ~/project3/step2
-```
-
-#### Let's run a query using Google BigQuery to search the stat data
-
-#### Step 2b: Check out the structure of the STAT tool data:
-
-```bash
-bq show --format=prettyjson nih-sra-datastore:sra_tax_analysis_tool.tax_analysis
-```
-
-#### Step 2c: Run a query against that datastore
-
-```bash
-curl -O https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project3/check_stat.sql
-```
-
-Take a look at the query
-
-```bash
-cat check_stat.sql
-```
-![Step 2c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step2c.png)
-
-#### Step 2d: Run the query against that datastore
-```bash
-bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
-```
-
-#### Step 2e: Look at the results
-
-```bash
-less -S check_stat.out
-```
-![Step 2e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step2e.png)
-
-
-### Step 3: Assemble plasmids
+### Step 1: Extract reads using ReadFinder
 
 These are metagenomics datasets, and therefore not appropriate to be assembled using SKESA. Instead we will use a new tool called ReadFinder to extract reads based on particular references and run another new tool, the reference guided assembler SAUTE, to assemble them using the plasmid references as baits.
 
 
 ```bash
-mkdir -p ~/project3/step3
-cd ~/project3/step3
+mkdir -p ~/project3/step1
+cd ~/project3/step1
 ```
 
-#### Step 3a: Get target plasmid sequences
+#### Step 1a: Get target plasmid sequences
 
-In order to obtain some interesting references, we will use some plasmid sequences generated during this study. We have done this for you, but see [[Project 3: Step 3a: Get plasmid sequences]] for how we did it
+In order to obtain some interesting references, we will use some plasmid sequences generated during this study. We have done this for you, but see [[Project 3: Step 1a: Get plasmid sequences]] for how we did it
 
 ```bash
-gsutil cp gs://asm-ngs/project3/step3/plasmid_references.fasta ~/project3/step3
-gsutil -m cp -r gs://asm-ngs/project3/step3/plasmids ~/project3/step3
+gsutil cp gs://asm-ngs/project3/step3/plasmid_references.fasta ~/project3/step1
+gsutil -m cp -r gs://asm-ngs/project3/step3/plasmids ~/project3/step1
 ```
 
-#### Step 3b: Extract reads likely aligning to the plasmids using ReadFinder
+#### Step 1b: Extract reads likely aligning to the plasmids using ReadFinder
 
 [NCBI ReadFinder](https://github.com/morgulis/ReadFinder) is a new tool (not yet officially released) that identifies Illumina reads that are likely to align closely to a reference based on shared tiled kmers.
 
@@ -99,7 +43,7 @@ First index the reference plasmids
 ```bash 
 readfinder -A mkdb -i plasmid_references.fasta --mkidx --mkws -o plasmids.ref
 ```
-![Step 3b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3b.png)
+![Step 1b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step1b.png)
 
 Now iterate over the 5 metagenomic readsets and generate a file of extracted reads to speed up the assembly
 
@@ -120,27 +64,99 @@ do
 done
 ```
 Output will be printed as prefetch and readfinder start running. You should see something like this to start:
-![Step 3b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3b-2.png)
+![Step 1b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step1b-2.png)
+
+
+_____________
+GO TO SLIDES
+_____________
+
+### Step 2: Examine Resistome Data from Supplimentary Data 2
+
+[Supplementary File 2](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/supplementary_file_2.xlsx) has information on the taxonomic content and AMR content of shotgun metagenomic samples.
+
+We're going to be looking more closely at a subset of the runs listed here:
+
+|Date of Collection | Sample ID | Timepoint Hospital | Floor | Ward Type        | Ward/Room Number |   Sample Type  | Bed Number | Surface Material | Illumina Library ID | SRR             |
+| ----------------- | --------- | ------------------ | ----- | ---------------- | ---------------- | -------------- | ---------- | ---------------- | ------------------- | --------------- |
+|        2017-11-28 | HMBR127_02|         2          |     8 | Isolation room   |                3 | Bed Rail       |            | Plastic          | WEE037              |      ERR3209766 |
+|        2017-11-24 | HMBR133   |         1          |    11 | Isolation room   |                5 | Bed Rail       |            | Plastic          | WEE039              |      ERR3209768 |
+|        2017-11-23 | HMBL103   |         1          |     7 | Standard         |                3 | Bedside Locker | 5          | Wood             | WEE120              |      ERR3209849 |
+
+### Step 3: Investigate SRA STAT tool taxonomic content for some of the runs
+
+#### Step 3a: Create working directory
+
+```bash
+mkdir -p ~/project3/step3
+cd ~/project3/step3
+```
+
+#### Let's run a query using Google BigQuery to search the stat data
+
+#### Step 3b: Check out the structure of the STAT tool data:
+
+```bash
+bq show --format=prettyjson nih-sra-datastore:sra_tax_analysis_tool.tax_analysis
+```
+
+#### Step 3c: Run a query against that datastore
+
+```bash
+curl -O https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/project3/check_stat.sql
+```
+
+Take a look at the query
+
+```bash
+cat check_stat.sql
+```
+![Step 3c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3c.png)
+
+#### Step 3d: Run the query against that datastore
+```bash
+bq query --use_legacy_sql=false < check_stat.sql | tee check_stat.out
+```
+
+#### Step 3e: Look at the results
+
+```bash
+less -S check_stat.out
+```
+![Step 3e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3e.png)
+
 
 ____________
 Go to slides
 ____________
 
+### Step 4: Assemble reads with SAUTE
 
+SAUTE is a guided assembler developed by the same developer as SKESA that assembles reads that align to a reference, and can extend out from there using similar techniques to SKESA. It has not been publicly release yet, but it should be shortly.
 
-#### Step 3c: Get a list of plasmids
+#### Step 4a: Create working directories and link in files we need
+
+```bash
+mkdir -p ~/project3/step4
+cd ~/project3/step4
+
+ln -s ../step1/plasmid_references.fasta  ./
+ln -s ../step1/plasmids  ./
+ln -s ../step1/sra.acc   ./
+ln -s ../step1/*readfinder  ./
+```
+
+#### Step 4b: Get a list of plasmids to run on
 
 ```bash
 # first get a list of reference plasmids from the reference plasmid FASTA file
-fgrep '>' plasmid_references.fasta | tr -d '>' > plasmid.list
+fgrep '>' ../step1/plasmid_references.fasta | tr -d '>' > plasmid.list
 cat plasmid.list
 ```
-![Step 3c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3c.png)
+![Step 4b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step4b.png)
 
 
-#### Step 3d: Assemble the reads with SAUTE
-
-SAUTE is a guided assembler developed by the same developer as SKESA that assembles reads that align to a reference, and can extend out from there using similar techniques to SKESA. It has not been publicly release yet, but it should be shortly.
+#### Step 4c: Assemble the reads with SAUTE
 
 Run a guided assembly for for each of the reference plasmids on each of the SRA accessions. Note that the reads were already prefetched by the process above. 
 
@@ -158,20 +174,19 @@ do
 done
 
 ```
-
 You should start seeing something like the following, SAUTE prints a lot of
 status output as it works, so things should go scrolling by at a reasonable
 clip.
 
-![Step 3d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3d.png)
+![Step 4c example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step4c.png)
 
 
-#### Step 3e: Check which readsets produced guided assemblies for each plasmid
+#### Step 4d: Check which readsets produced guided assemblies for each plasmid
 
 ```bash
 ls -l *.all.fa
 ```
-![Step 3e example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step3e.png)
+![Step 4d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step4d.png)
 
 It looks like there are plasmid assemblies from ERR3209766 and ERR3209768 to p_1687 and p_83.
 
@@ -179,19 +194,19 @@ We'll take a closer look at p_1687 (it turns out the two plasmids are pretty sim
 
 
 
-### Step 4: How much of p_1687 is covered by assemblies?
+### Step 5: How much of p_1687 is covered by assemblies?
 
-#### Step 4a: Make working directories and link in files we need
+#### Step 5a: Make working directories and link in files we need
 
 ```bash
-mkdir -p ~/project3/step4
-cd ~/project3/step4
+mkdir -p ~/project3/step5
+cd ~/project3/step5
 
-    ln -s ../step3/*.all.fa .
-    ln -s ../step3/plasmids .
+    ln -s ../step4/*.all.fa .
+    ln -s ../step1/plasmids .
 ```
 
-#### Step 4b: blast assemblies against plasmid references
+#### Step 5b: blast assemblies against plasmid references
 
 We're just going to use a simple blast to get a quick view on how much of the plasmid is covered.
 
@@ -247,18 +262,18 @@ Look back at the metadata for the two metagenome samples.
 
 Note that they come from different floors and isolation wards, but from a similar environment, a bed rail, suggesting spread of a potential ARGS via same plasmid backbone in different parts of the hospital
 
-### Step 5: Look at AMR gene content of the reference plasmid and the assemblies using AMRFinderPlus
+### Step 6: Look at AMR gene content of the reference plasmid and the assemblies using AMRFinderPlus
 
-#### Step 5a: Make working directory and link in files
+#### Step 6a: Make working directory and link in files
 
 ```bash
-mkdir -p ~/project3/step5
-cd ~/project3/step5
+mkdir -p ~/project3/step6
+cd ~/project3/step6
     ln -s ../step4/*.all.fa .
-    ln -s ../step4/plasmids .
+    ln -s ../step1/plasmids .
 ```
 
-#### Step 5b: Run AMRFinderPlus on the plasmids and assemblies
+#### Step 6b: Run AMRFinderPlus on the plasmids and assemblies
 
 ```bash
 amrfinder -n ERR3209766.p_1687.all.fa --plus > ERR3209766.p_1687.all.amrfinder
@@ -268,17 +283,17 @@ amrfinder -n plasmids/p_1687.fna --plus > p_1687.amrfinder
 ![Step 5b example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5b.png)
 
 
-#### Step 5c: Look at AMRFinderPlus reports
+#### Step 6c: Look at AMRFinderPlus reports
 
 ```bash
 d2l p_1687.amrfinder
 ```
-![Step 5c-1 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5c-1.png)
+![Step 6c-1 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step6c-1.png)
 
 ```bash
 d2l ERR3209766.p_1687.all.amrfinder
 ```
-![Step 5c-2 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5c-2.png)
+![Step 6c-2 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step6c-2.png)
 
 For a quick gene list view: 
 ```bash
@@ -288,7 +303,7 @@ cut -f 6 p_1687.amrfinder > p_1687.amrfinder.genelist
 
 diff ERR3209766.p_1687.all.amrfinder.genelist ERR3209768.p_1687.all.amrfinder.genelist
 ```
-![Step 5c-3 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step5c-3.png)
+![Step 6c-3 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project3/step6c-3.png)
 
 
 ### Discussion
@@ -308,3 +323,5 @@ None of the other metagenomics samples generated assemblies using the individual
 The third plasmid did not generate any assemblies against any of the metagenomes
 
 ### [Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)
+
+
