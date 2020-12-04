@@ -27,7 +27,7 @@ BLAST.
     - [Step 4b](#step-4b-get-a-list-of-plasmids-to-run-on): Get a list of plasmids to run on
     - [Step 4c](#step-4c-assemble-the-reads-with-saute): Assemble the reads with SAUTE
     - [Step 4d](#step-4d-check-which-read-sets-produced-guided-assemblies-for-each-plasmid): Check which read-sets produced guided assemblies for each plasmid
-  + [Step 5](#step-5-how-much-of-p-1687-is-covered-by-assemblies): How much of p_1687 is covered by assemblies?
+  + [Step 5](#step-5-how-much-of-p_1687-is-covered-by-assemblies): How much of p_1687 is covered by assemblies?
     - [Step 5a](#step-5a-make-working-directories-and-link-in-files-we-need): Make working directories and link in files we need
     - [Step 5b](#step-5b-blast-assemblies-against-plasmid-references): blast assemblies against plasmid references
   + [Step 6](#step-6-look-at-amr-gene-content-of-the-reference-plasmid-and-the-assemblies-using-amrfinderplus): Look at AMR gene content of the reference plasmid and the assemblies using AMRFinderPlus
@@ -35,7 +35,7 @@ BLAST.
     - [Step 6b](#step-6b-run-amrfinderplus-on-the-plasmids-and-assemblies): Run AMRFinderPlus on the plasmids and assemblies
     - [Step 6c](#step-6c-look-at-amrfinderplus-reports): Look at AMRFinderPlus reports
   + [Discussion](#discussion)
-  + [[Step 6 (Optional) ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Step-6-(Optional)-Use-Elastic-BLAST-of-Newly-Assembled-Plasmids-Against-NT-to-Identify-Closely-Related-Plasmids)](#-step-6-optional-https-githubcom-ncbi-codeathons-asm-ngs-workshop-wiki-step-6-optional-use-elastic-blast-of-newly-assembled-plasmids-against-nt-to-identify-closely-related-plasmids)
+  + [Step 6](#step-6-use-elasticblast-to-blast-our-newly-assembled-plasmids-against-nr): (Optional) Use ElasticBLAST to blast our newly-assembled plasmids against NR
 
 ### Step 1: Extract reads using ReadFinder
 
