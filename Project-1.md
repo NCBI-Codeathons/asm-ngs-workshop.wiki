@@ -8,19 +8,19 @@ These isolates were sequence, but the assemblies were not deposited in GenBank, 
 
   + [Format of these exercises](#format-of-these-exercises)
   + [Step 1](#step-1-get-the-data): Get the data
-    - [Step 1a)](#step-1a-identify-the-accessions-for-the-phenotyped-acinetobacter-baumannii): Identify the accessions for the phenotyped _Acinetobacter baumannii_
+    - [Step 1a](#step-1a-identify-the-accessions-for-the-phenotyped-acinetobacter-baumannii): Identify the accessions for the phenotyped _Acinetobacter baumannii_
     - [Step 1b](#step-1b-download-the-sequences): Download the sequences
   + [Step 2](#step-2-assemble-isolates-using-skesa): Assemble isolates using SKESA
     - [Step 2a](#step-2a-create-a-working-directory): Create a working directory
     - [Step 2b](#step-2b-link-in-the-sample-accession-file-from-the-previous-step): Link in the sample accession file from the previous step
-    - [Step 2c](#step-2c-create-the-submit-listtsv-file-which-is-used-to-tell-dsub-what-parameters-to-parallelize): Create the submit_list.tsv file which is used to tell `dsub` what parameters to parallelize
+    - [Step 2c](#step-2c-create-the-submit_listtsv-file-which-is-used-to-tell-dsub-what-parameters-to-parallelize): Create the submit_list.tsv file which is used to tell `dsub` what parameters to parallelize
     - [Step 2d](#step-2d-create-the-dsub-command-to-perform-the-assembly): Create the dsub command to perform the assembly
     - [Step 2e](#step-2e-run-the-assembly-command): Run the assembly command
     - [Step 2f](#step-2f-copy-the-assemblies-you-just-made-from-the-bucket-to-your-vm-disk): Copy the assemblies you just made from the bucket to your VM disk
     - [Step 2g](#step-2g-in-the-interests-of-time-we-have-pre-computed-the-rest-of-the-assemblies): In the interests of time we have pre-computed the rest of the assemblies.
   + [Step 3](#step-3-run-amrfinderplus-on-the-assemblies): Run AMRFinderPlus on the assemblies
-    - [Step 3a](#step-3a-create-directories): Create directories
-    - [Step 3b](#step-3b-create-the-submit-listtsv-file): Create the submit_list.tsv file
+    - [Step 3a](#step-3a--create-directories): Create directories
+    - [Step 3b](#step-3b-create-the-submit_listtsv-file): Create the submit_list.tsv file
     - [Step 3c](#step-3c-create-the-dsub-command): Create the dsub command
     - [Step 3d](#step-3d-run-dsub): Run dsub
     - [Step 3e](#step-3e-copy-amrfinder-files-from-bucket-to-local-disk): Copy amrfinder files from bucket to local disk
@@ -38,6 +38,8 @@ These isolates were sequence, but the assemblies were not deposited in GenBank, 
     - [Step 6b](#step-6b-merge-tables): Merge tables
     - [Step 6c](#step-6c-find-disagreements): Find disagreements
   + [Step 7](#step-7-discuss-findings): Discuss findings
+    - [Step 7a](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Project-1#step-7a): Look at a particular AMRFinder result
+    - [Step 7b](https://github.com/NCBI-Codeathons/asm-ngs-workshop/wiki/Project-1#step-7b): Look at a particular disagreement
 
 
 ### Format of these exercises
