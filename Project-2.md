@@ -2,6 +2,27 @@
 
 In this exercise we will examine one of the clades of _Acinetobacter baumannii_ that the text of the paper says is related to another set of isolates sequenced in Kuwait using sequences available at NCBI Pathogen Detection.
 
+** Test TOC 2 **
+
+  + [Step 1](#step-1-examine-figure-5-in-the-paper-https-wwwnaturecom-articles-s41591-020-0894-4-email-correspondent-c1): Examine Figure 5 in the paper
+  + [Step 2](#step-2-obtain-the-cluster-s6-genomes-from-the-hybrid-assembly-file): Obtain the cluster s6 genomes from the hybrid assembly file.
+    - [Step 2a](#step-2a-create-working-directory): Create working directory
+    - [Step 2b](#step-2b-copy-in-cluster-s6-genomes): Copy in cluster s6 genomes
+  + [Step 3](#step-3-get-the-kuwaiti-assemblies-from-the-ncbi-pathogen-detection-isolates-browser-https-wwwncbinlmnihgov-pathogens-isolates): Get the Kuwaiti assemblies from the NCBI Pathogen Detection Isolates Browser
+    - [Step 3a](#step-3a-make-a-working-directory): Make a working directory
+    - [Step 3b](#step-3b-copy-from-your-bucket-or-just-copy-from-ours): Copy from your bucket (or just copy from ours)
+    - [Step 3c](#step-3c-unpack-the-kuwaiti-assemblies): Unpack the Kuwaiti assemblies
+    - [Step 3d](#step-3d-get-a-list-of-the-kuwaiti-assemblies): Get a list of the Kuwaiti assemblies
+  + [Step 4](#step-4-compare-kuwaiti-assemblies-to-s6-cluster-assemblies): Compare Kuwaiti assemblies to s6 cluster assemblies
+    - [Step 4a](#step-4a-create-working-directory): Create working directory
+    - [Step 4b](#step-4b-copy-in-the-snp-counts): Copy in the SNP counts
+    - [Step 4c](#step-4c-look-at-the-distances-to-see-what-we-can-conclude): Look at the distances to see what we can conclude
+    - [Step 4d](#step-4d-look-at-the-distances-of-the-rest-of-the-isolates-to-see-what-we-can-conclude): Look at the distances of the rest of the isolates to see what we can conclude
+    - [Step 4e](#step-4e-lets-check-on-the-sizes-of-the-assemblies): Lets check on the sizes of the assemblies
+    - [Step 4f](#step-4f-alternative-use-samtools-faidx): Alternative, use samtools faidx
+    - [Step 4g](#step-4g-check-rest-of-snp-counts): check rest of SNP counts
+  + [Step 5](#step-5-generate-phylogenetic-tree). Generate phylogenetic tree.
+
 **Table of contents**
 
   + [Step 1](#step-1--examine-figure-5-in-the--paper--https---wwwnaturecom-articles-s41591-020-0894-4-email-correspondent-c1--): Examine Figure 5 in the paper
