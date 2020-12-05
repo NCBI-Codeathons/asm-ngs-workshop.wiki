@@ -1,6 +1,6 @@
 ```bash
-mkdir ~/project3/step3
-cd ~/project3/step3
+mkdir ~/project3/step1
+cd ~/project3/step1
 
 ## obtain plasmid assemblies
 wget https://ndownloader.figshare.com/files/21229998
