@@ -129,7 +129,7 @@ dsub \
   --provider google-cls-v2 \
   --project asm-ngs-workshop \
   --regions us-central1 \
-  --logging gs://asm-ngs-$USER/project1/logs \
+  --logging gs://asm-ngs-$USER/project1/step2/logs \
   --image staphb/skesa \
   --tasks submit_list_two.tsv \
   --command   'skesa --sra_run ${ERR} --contigs_out ${ASM} --cores 6 ' \
@@ -248,7 +248,7 @@ dsub \
   --provider google-cls-v2 \
   --project asm-ngs-workshop \
   --regions us-central1 \
-  --logging gs://asm-ngs-$USER/project1/logs \
+  --logging gs://asm-ngs-$USER/project1/step3/logs \
   --image staphb/ncbi-amrfinderplus \
   --tasks submit_list_two.tsv \
   --command   'amrfinder --plus -O Acinetobacter_baumannii -n ${ASM} -o ${AMR}' \
