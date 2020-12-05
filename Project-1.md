@@ -278,8 +278,6 @@ ________________
 
 #### Step 3e: Copy amrfinder files from bucket to local disk
 
-We've run the rest of the assemblies through AMRFinderPlus, so we'll just copy in the output files.
-
 ```bash
 gsutil -m cp -r gs://asm-ngs-$USER/project1/step3/amrfinder ~/project1/step3
 ```
