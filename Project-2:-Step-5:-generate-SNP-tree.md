@@ -60,6 +60,7 @@ done
 ```bash
 parsnp -p 8 -d asm -r asm/g_186.fa -x -c -P 30000000
 ```
+![Step 5 Step 3 example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project2/step5step3.png)
 
 ### Step 4: Generate SNP list and VCF file from Parsnp output
 
