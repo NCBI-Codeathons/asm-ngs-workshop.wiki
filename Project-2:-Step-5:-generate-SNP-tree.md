@@ -85,7 +85,26 @@ Recombination filter shown in VCF of parsnp results
 
 This uses the compat tree inference program, available at https://ftp.ncbi.nih.gov/pub/jcherry/compat/compat-0.8.3.tar.gz.
 
+we neglected to install it in the workshop images, so here are the commands to download, compile, and install it first
+
+#### Step 6a: Install compat (skip if it's already installed)
+```bash
+# Download
+curl -O https://ftp.ncbi.nih.gov/pub/jcherry/compat/compat-0.8.3.tar.gz
+
+# unpack
+tar xvfz compat-0.8.3.tar.gz
+cd compat-0.8.3
+
+# build
+python3 setup.py build
+
+# install
+sudo python3 setup.py install
+```
+
+#### Step 6b: Infer a phylogenetic tree using the maximum compatibility method
+
 ```bash
 compat output.snps output.compat.tre
 ```
-**This will not work in the worskhop image as compat has not been installed.**
