@@ -212,6 +212,8 @@ gsutil -m cp -r gs://asm-ngs/project1/step2/asm ~/project1/step2/
 
 ### Step 3: Run AMRFinderPlus on the assemblies
 
+[AMRFinderPlus](https://github.com/ncbi/amr/wiki) is a program that searches for antimicrobial resistance (AMR) genes and point mutations plus additional virulence and stress response genes. We're going to use AMRFinderPlus to try to predict the phenotype for these _Acinetobacter_ runs based on the genome assemblies we generated.
+
 As we did for the assemblies we're just going to run two, but by changing `submit_list_two.tsv` to `submit_list.tsv` you can run AMRFinderPlus on all of the assemblies.
 
 #### Step 3a:  Create directories
@@ -267,7 +269,7 @@ time bash -x run_amrfinder
 When you start the dsub successfully it should look something like:
 ![Step 3d example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step3d.png)
 
-When the job has finished you should get a "SUCCESS" message like:
+This run of AMRFinderPlus should take 5-10 minutes. When the job has finished you should get a "SUCCESS" message like:
 ![Step 3d success example output](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/project1/step3d_complete.png)
 
 ________________
