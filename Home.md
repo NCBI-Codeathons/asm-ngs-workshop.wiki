@@ -24,4 +24,7 @@ All three parts of the analysis during the workshop are from this paper: [Chng, 
 - [[Project 2]] -- examine relationship of Acinetobacter baumannii s6 cluster with independently studied Kuwaiti Ab isolates 
 - [[Project 3]] -- extract reads from metagenomes using plasmid references, examine relationship of plasmids derived from this step
 
+## Post-workshop updates
+
+- [[Installation Notes]] -- Notes on how we created the disk image we used for the workshop. These commands are untested, and installation was not exactly in the linear layout shown in the notes, so the commands may not work exactly as shown.
 

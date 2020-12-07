@@ -170,15 +170,16 @@ ReadFinder is from https://github.com/morgulis/ReadFinder
 ## Install AMRFinderPlus (outside of bioconda)
 ```bash
     # Install blast hmmer libcurl curl 
-        sudo apt-get install -y hmmer ncbi-blast+ git libcurl4-openssl-dev curl
+    sudo apt-get install -y hmmer ncbi-blast+ git libcurl4-openssl-dev curl
+    
     git clone https://github.com/ncbi/amr.git
     cd amr
         make
         ./amrfinder -u
         make test
         sudo make install
-        amrfinder -u
     cd ..
+    amrfinder -u
 ```
 
 ## samtools
