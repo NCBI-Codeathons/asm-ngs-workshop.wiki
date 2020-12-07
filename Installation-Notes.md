@@ -7,7 +7,7 @@ Created workshop-ubuntu VM with ubuntu 20.04
 
 ## OS and general purpose installation commands 
 
-(many could be collapsed, but I installed these as I went along)
+I installed these as I went along, many may not be necessary, but made the working environment nicer for me to work in interactively (e.g., unminimize, visidata, vim, tmux). 
 
 ```bash
     sudo unminimize # gets a bunch of stuff including man pages since first image was accidentally minimal Ubuntu
@@ -20,6 +20,7 @@ Created workshop-ubuntu VM with ubuntu 20.04
     sudo apt install libxml2-utils tmux
     sudo apt install libbz2-dev
     sudo apt install visidata
+    sudo apt install python3-q-text-as-data
 ```
 
 These are for the default shell setup:
@@ -28,11 +29,11 @@ These are for the default shell setup:
     sudo bash -c "echo \"alias ll='ls -ltrF'\" >> /etc/skel/.bashrc"
     sudo bash -c "echo 'export PATH=\$HOME/bin:\$PATH' >> /etc/skel/.bashrc"
     wget https://raw.githubusercontent.com/evolarjun/scripts/main/d2l
-    sudo mv d2l /usr/local/bin
-    sudo chmod 755 /usr/local/bin/d2l
-    sudo apt install python3-q-text-as-data
+    wget https://raw.githubusercontent.com/evolarjun/scripts/main/d2f
+    sudo mv d2l d2f /usr/local/bin
+    sudo chmod 755 /usr/local/bin/d2l /usr/local/bin/d2f
+    # I later copied the scripts to /etc/skel/bin
 ```
-
 
 ## Install google cloud sdk
 ```bash
@@ -224,7 +225,7 @@ ReadFinder is from https://github.com/morgulis/ReadFinder
 
 
 ## google cloud life sciences API already enabled
-Just test to make sure it's working
+Just test to make sure it's working since it should have been installed with the google cloud tools.
 ```bash
     # test google cloud life sciences
     export BUCKET=gs://ncbi-pd-amr-life-sciences
