@@ -17,6 +17,7 @@ Introduction to NCBI Pathogen Detection and Google Cloud Based Resources for Pat
 [Workshop Slides ](https://github.com/NCBI-Codeathons/asm-ngs-workshop/blob/main/slides/Workshop_presentations.pptx)
 
 [Workshop Zoom Recording](https://ftp.ncbi.nlm.nih.gov/pathogen/Technical/asm-ngs-workshop-zoom-recording.tgz)
+
 All three parts of the analysis during the workshop are from this paper: [Chng, Li, and Bertrand et al., 2020](https://www.nature.com/articles/s41591-020-0894-4/email/correspondent/c1/) - [Archived PDF](https://github.com/NCBI-Codeathons/asm-ngs-workshop/raw/main/blob/s41591-020-0894-4.pdf)
 
 - [[Setup]] -- Getting started with GCP, creating your VM and bucket
