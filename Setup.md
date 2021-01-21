@@ -74,6 +74,9 @@ gsutil mb gs://asm-ngs-$USER
 _________________________________________________________
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/bucket.png)
 _________________________________________________________
+
+### Configure SRA toolkit
+
 Now you need to configure the sra-toolkit. 
 
 ```
