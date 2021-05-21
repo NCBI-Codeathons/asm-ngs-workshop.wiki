@@ -1,4 +1,4 @@
-This is an optional step to showcase how to use ElasticBLAST. We will take the three plasmids we generated and blast them at NT database to observe similarities. **This currently does not work in the workshop project.**
+This is an optional step to showcase how to use ElasticBLAST. We will take the three plasmids we generated and blast them against the NR database to observe similarities. **This currently does not work in the workshop project.**
 
 
 ### Step 6a
