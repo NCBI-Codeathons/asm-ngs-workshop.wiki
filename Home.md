@@ -1,4 +1,4 @@
-# ASM NGS NCBI Pre-Conference Workshop 
+# 2020 ASM NGS NCBI Pre-Conference Workshop 
 Introduction to NCBI Pathogen Detection and Google Cloud Based Resources for Pathogen NGS Analysis
 
 [Announcement](https://github.com/asmngs/asmngs20/raw/master/PD-Briefdescription-131120-1503-38.pdf)
